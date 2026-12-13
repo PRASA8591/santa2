@@ -119,7 +119,6 @@
             transition: background 0.4s ease;
         }
 
-        /* Top Department Branding */
         .dept-top-banner {
             position: relative;
             z-index: 12;
@@ -170,7 +169,6 @@
             text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
         }
 
-        /* Stars & Snow */
         .stars-container {
             position: fixed;
             top: 0;
@@ -209,7 +207,6 @@
             to { transform: translateY(105vh) rotate(360deg); }
         }
 
-        /* Bottom Christmas Trees */
         .christmas-scenery {
             position: fixed;
             bottom: -10px;
@@ -228,7 +225,6 @@
             filter: drop-shadow(0 5px 15px rgba(0,0,0,0.7));
         }
 
-        /* Top String Lights */
         .light-rope {
             position: fixed;
             top: 0;
@@ -256,7 +252,6 @@
             to { opacity: 1; }
         }
 
-        /* Top Controls */
         .top-bar-btn {
             position: fixed;
             top: 16px;
@@ -282,7 +277,6 @@
             background: rgba(255, 209, 102, 0.22);
         }
 
-        /* Main Glass Container */
         .container {
             background: var(--glass);
             backdrop-filter: blur(18px);
@@ -291,7 +285,7 @@
             border-radius: 28px;
             padding: 30px 24px;
             width: 100%;
-            max-width: 470px;
+            max-width: 490px;
             text-align: center;
             box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), inset 0 0 20px rgba(255, 209, 102, 0.08);
             z-index: 10;
@@ -364,6 +358,12 @@
             color: #d8f3dc;
         }
 
+        .phase-pill.closed {
+            background: rgba(217, 4, 41, 0.25);
+            border-color: #ff758f;
+            color: #ffccd5;
+        }
+
         .countdown-box {
             background: rgba(0, 0, 0, 0.38);
             border: 1px solid rgba(255, 255, 255, 0.14);
@@ -415,7 +415,6 @@
             color: var(--gold);
         }
 
-        /* Inputs */
         .input-group {
             position: relative;
             margin-bottom: 14px;
@@ -430,7 +429,7 @@
             font-weight: 600;
         }
 
-        input[type="text"], input[type="date"], input[type="datetime-local"], textarea {
+        input[type="text"], input[type="email"], input[type="date"], input[type="datetime-local"], textarea {
             width: 100%;
             padding: 12px 15px;
             border-radius: 14px;
@@ -547,6 +546,12 @@
             text-overflow: ellipsis;
         }
 
+        .session-timer-tag {
+            font-size: 10.5px;
+            color: var(--gold);
+            margin-top: 2px;
+        }
+
         .signout-mini-btn {
             background: rgba(255, 255, 255, 0.12);
             border: 1px solid rgba(255, 255, 255, 0.2);
@@ -562,7 +567,6 @@
             background: rgba(217, 4, 41, 0.35);
         }
 
-        /* Buttons */
         .btn {
             width: 100%;
             padding: 13px 14px;
@@ -654,7 +658,6 @@
             background: rgba(255, 255, 255, 0.2);
         }
 
-        /* Steps */
         .step { display: none; }
         .step.active { display: block; animation: fadeIn 0.4s ease; }
 
@@ -663,7 +666,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Loader */
         .gift-loader {
             font-size: 80px;
             margin: 18px 0;
@@ -679,7 +681,6 @@
             100% { transform: rotate(0deg) scale(1); }
         }
 
-        /* Scratch-to-Reveal Card */
         .scratch-stage {
             position: relative;
             width: 100%;
@@ -755,7 +756,6 @@
             margin-bottom: 10px;
         }
 
-        /* End Screen Card */
         .end-card {
             background: var(--end-card-bg);
             border: 1px solid var(--end-card-border);
@@ -786,7 +786,6 @@
             border-radius: 10px;
         }
 
-        /* Admin Section */
         .progress-card {
             background: rgba(0, 0, 0, 0.4);
             border: 1px solid rgba(255, 255, 255, 0.14);
@@ -846,9 +845,10 @@
 
         .event-control-banner {
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
+            gap: 8px;
             background: rgba(255, 255, 255, 0.06);
             border: 1px solid rgba(255, 255, 255, 0.14);
             border-radius: 12px;
@@ -861,40 +861,45 @@
             font-weight: 600;
         }
 
-        .event-status-text.started {
-            color: #74c69d;
-        }
-
-        .event-status-text.not-started {
-            color: #fcd34d;
-        }
+        .event-status-text.started { color: #74c69d; }
+        .event-status-text.not-started { color: #fcd34d; }
+        .event-status-text.closed { color: #ff758f; }
 
         .btn-start-event {
             background: linear-gradient(45deg, #2b9348, #52b788);
             color: #fff;
             border: none;
             border-radius: 10px;
-            padding: 9px 14px;
-            font-size: 12px;
+            padding: 8px 12px;
+            font-size: 11.5px;
             font-weight: 700;
             cursor: pointer;
-            white-space: nowrap;
         }
 
-        .btn-stop-event {
-            background: rgba(217, 4, 41, 0.28);
-            border: 1px solid rgba(255, 77, 109, 0.55);
-            color: #ffccd5;
+        .btn-pause-event {
+            background: rgba(217, 119, 6, 0.32);
+            border: 1px solid rgba(253, 230, 138, 0.6);
+            color: #fef08a;
             border-radius: 10px;
-            padding: 9px 12px;
+            padding: 8px 11px;
             font-size: 11.5px;
             font-weight: 600;
             cursor: pointer;
-            white-space: nowrap;
+        }
+
+        .btn-close-event {
+            background: rgba(217, 4, 41, 0.34);
+            border: 1px solid rgba(255, 77, 109, 0.65);
+            color: #ffccd5;
+            border-radius: 10px;
+            padding: 8px 11px;
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
         }
 
         .admin-list {
-            max-height: 210px;
+            max-height: 230px;
             overflow-y: auto;
             margin: 8px 0 12px;
             text-align: left;
@@ -958,9 +963,19 @@
             flex-shrink: 0;
         }
 
+        .edit-btn {
+            background: rgba(59, 130, 246, 0.24);
+            border: 1px solid rgba(147, 197, 253, 0.55);
+            color: #dbeafe;
+            padding: 5px 8px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 11px;
+        }
+
         .unlock-btn {
-            background: rgba(255, 209, 102, 0.2);
-            border: 1px solid rgba(255, 209, 102, 0.5);
+            background: rgba(255, 209, 102, 0.22);
+            border: 1px solid rgba(255, 209, 102, 0.55);
             color: var(--gold);
             padding: 5px 8px;
             border-radius: 7px;
@@ -996,7 +1011,6 @@
             margin-top: 14px;
         }
 
-        /* How To Use Modal */
         .modal-backdrop {
             position: fixed;
             inset: 0;
@@ -1101,10 +1115,8 @@
 </head>
 <body>
 
-    <!-- Christmas MP3 Audio -->
     <audio id="xmas-audio" src="./christmas-music.mp3" loop preload="auto"></audio>
 
-    <!-- Top Christmas Lights -->
     <div class="light-rope">
         <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
         <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
@@ -1112,10 +1124,8 @@
         <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
     </div>
 
-    <!-- Stars -->
     <div class="stars-container" id="stars-container"></div>
 
-    <!-- Christmas Trees -->
     <div class="christmas-scenery">
         <svg class="tree-svg" width="95" height="130" viewBox="0 0 100 140">
             <rect x="42" y="115" width="16" height="25" fill="#4a2c18"/>
@@ -1141,11 +1151,9 @@
         </svg>
     </div>
 
-    <!-- Sound & Admin Controls -->
     <button class="top-bar-btn sound-btn" id="sound-toggle-btn" title="Toggle Christmas Music & SFX">🔊 Music & SFX</button>
     <button class="top-bar-btn admin-btn" id="open-admin-btn">⚙️ Admin</button>
 
-    <!-- Top Department Header -->
     <header class="dept-top-banner" id="dept-banner">
         <div class="dept-logo-box" id="dept-logo-box">
             <img src="./medihelp.logo" alt="Medihelp Logo" class="dept-logo-img" id="medihelp-logo-img">
@@ -1153,7 +1161,6 @@
         <div class="dept-warehouse-label">🏥 Central Warehouse</div>
     </header>
 
-    <!-- Main Container -->
     <div class="container">
         <span class="top-star">⭐</span>
         <div class="header-icon">🎅</div>
@@ -1162,7 +1169,7 @@
 
         <div class="status-pills-row">
             <div class="event-date-pill" id="event-date-badge">📅 Event Date: Loading...</div>
-            <div class="phase-pill" id="phase-badge">⏳ Registration Mode</div>
+            <div class="phase-pill" id="phase-badge">📝 Registration Phase</div>
         </div>
 
         <div class="countdown-box" id="countdown-display">⏳ Loading event schedule...</div>
@@ -1179,7 +1186,7 @@
             </select>
         </div>
 
-        <!-- STEP 1: Google Sign-In & First-Time Registration / Event Check -->
+        <!-- STEP 1: Google Sign-In & Registration -->
         <div id="step-1" class="step active">
             <div id="signed-out-box">
                 <button type="button" class="btn btn-google" id="google-login-btn">
@@ -1200,12 +1207,12 @@
                         <div class="google-user-text">
                             <div class="google-user-name" id="google-user-name">User</div>
                             <div class="google-user-email" id="google-user-email">email@example.com</div>
+                            <div class="session-timer-tag" id="session-timer-label">⏱️ Session expires in: 10m 00s</div>
                         </div>
                     </div>
                     <button type="button" class="signout-mini-btn" id="google-logout-btn">Sign Out</button>
                 </div>
 
-                <!-- First-Time Registration Form -->
                 <div id="registration-form-box" style="display: none;">
                     <div class="input-group">
                         <label class="input-label" for="reg-display-name">👤 Your Name</label>
@@ -1278,7 +1285,6 @@
         <div id="step-admin" class="step">
             <h3 style="color: var(--gold); margin-bottom: 10px;">⚙️ Santa's Admin Panel</h3>
 
-            <!-- Live Match Progress Counter -->
             <div class="progress-card">
                 <div class="progress-top">
                     <span id="admin-progress-label">Registered: 0 | Matched: 0</span>
@@ -1289,10 +1295,9 @@
                 </div>
             </div>
 
-            <!-- Event Start Control & Event Date -->
             <div class="admin-section-box">
-                <span class="admin-label">🚀 Event Start Control & Gift Exchange Date</span>
-                <p class="admin-hint">Review registered members below first, remove anyone unwanted, then start the event when ready.</p>
+                <span class="admin-label">🚀 Event Lifecycle Control (Start / Pause / Close)</span>
+                <p class="admin-hint">Review registered members first, then Start, Pause (back to Registration), or Close the event.</p>
 
                 <div class="flex-row" style="margin-bottom: 8px;">
                     <input type="date" id="admin-event-date" style="padding: 9px 12px;">
@@ -1304,14 +1309,14 @@
                         <div style="font-size: 10.5px; color: #cbd5e1;">Current Event State:</div>
                         <div id="admin-event-state-label" class="event-status-text not-started">⏸ Not Started Yet</div>
                     </div>
-                    <div style="display: flex; gap: 6px;">
-                        <button type="button" id="start-event-btn" class="btn-start-event">▶ Start Event</button>
-                        <button type="button" id="stop-event-btn" class="btn-stop-event" style="display: none;">⏸ Pause</button>
+                    <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                        <button type="button" id="start-event-btn" class="btn-start-event">▶ Start</button>
+                        <button type="button" id="pause-event-btn" class="btn-pause-event">⏸ Pause</button>
+                        <button type="button" id="close-event-btn" class="btn-close-event">⏹ Close</button>
                     </div>
                 </div>
             </div>
 
-            <!-- Registration Time Window -->
             <div class="admin-section-box">
                 <span class="admin-label">🕒 Registration Time Period (Optional)</span>
                 <p class="admin-hint">Leave blank if you want registration open anytime until you start the event.</p>
@@ -1331,7 +1336,6 @@
                 </div>
             </div>
 
-            <!-- Registered Members List -->
             <div style="margin-bottom: 6px;">
                 <input type="text" id="admin-search-input" placeholder="🔎 Search registered name or email..." style="padding: 9px 13px; font-size: 12.5px;">
             </div>
@@ -1343,7 +1347,34 @@
         </div>
     </div>
 
-    <!-- How To Use Modal (Sinhala + English) -->
+    <!-- Edit Member Modal -->
+    <div class="modal-backdrop" id="edit-user-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>✏️ Edit Registered Member</h2>
+                <button class="modal-close-x" id="close-edit-user-btn">✕</button>
+            </div>
+            <input type="hidden" id="edit-user-id">
+            <div class="input-group">
+                <label class="input-label" for="edit-user-name">👤 Member Name</label>
+                <input type="text" id="edit-user-name">
+            </div>
+            <div class="input-group">
+                <label class="input-label" for="edit-user-email">✉️ Email</label>
+                <input type="email" id="edit-user-email">
+            </div>
+            <div class="input-group">
+                <label class="input-label" for="edit-user-wish">🎁 Santa Wish / Gift Hint</label>
+                <textarea id="edit-user-wish"></textarea>
+            </div>
+            <div class="flex-row">
+                <button type="button" id="save-edit-user-btn" class="btn btn-primary">Save Changes</button>
+                <button type="button" id="cancel-edit-user-btn" class="btn btn-secondary" style="margin-top: 0; width: auto; padding: 12px 16px;">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- How To Use Modal -->
     <div class="modal-backdrop" id="how-to-modal">
         <div class="modal-card">
             <div class="modal-header">
@@ -1354,10 +1385,10 @@
             <div class="guide-block">
                 <h3>සිංහලෙන්</h3>
                 <ol class="guide-list">
-                    <li><strong>Google Login:</strong> <em>Continue with Google</em> බට්න් එක ඔබා ඔබේ Google ගිණුමෙන් sign in වන්න.</li>
-                    <li><strong>Register & Wish:</strong> නියමිත කාලය තුළ පළමු වරට login වන විට, ඔබේ නම සහ Santa ගෙන් ඉල්ලන්න කැමති දේ (Gift hint) ඇතුළත් කර register වන්න.</li>
-                    <li><strong>Event Start වන තෙක් රැඳී සිටින්න:</strong> Admin විසින් list එක check කර Event එක <strong>Start</strong> කරන තෙක් රැඳී සිටින්න. Event එක පටන් ගන්න කලින් login වුවහොත් <em>Event not started yet</em> ලෙස පෙන්වයි.</li>
-                    <li><strong>Find My Match & Scratch:</strong> Event එක start වූ පසු නැවත Google login වී <strong>Find My Match</strong> ඔබා, card එක scratch කර (හරි tap කර) ඔබ තෑග්ග දිය යුතු කෙනාගේ නම සහ එයාලගේ wish/hint එක බලාගන්න.</li>
+                    <li><strong>Google Login:</strong> <em>Continue with Google</em> බට්න් එක ඔබා ඔබේ Google ගිණුමෙන් sign in වන්න. (Session එක විනාඩි 10කින් auto logout වේ.)</li>
+                    <li><strong>Register & Wish:</strong> නියමිත කාලය තුළ පළමු වරට login වන විට, ඔබේ නම සහ Santa ගෙන් ඉල්ලන්න කැමති දේ ඇතුළත් කර register වන්න.</li>
+                    <li><strong>Event Start වන තෙක් රැඳී සිටින්න:</strong> Admin විසින් list එක check කර Event එක <strong>Start</strong> කරන තෙක් රැඳී සිටින්න.</li>
+                    <li><strong>Find My Match (One-Time Draw):</strong> Event එක start වූ පසු නැවත Google login වී <strong>Find My Match</strong> ඔබා match එක බලාගන්න. Match එකක් ලැබුණු පසු නැවත වෙනත් match එකක් draw කළ නොහැක.</li>
                     <li><strong>තෑගි ලෑස්ති කර ගෙන එන්න:</strong> නියමිත Event දිනයට තෑග්ග රැගෙන එන්න.</li>
                 </ol>
                 <div class="budget-highlight-box">
@@ -1368,11 +1399,11 @@
             <div class="guide-block">
                 <h3>In English</h3>
                 <ol class="guide-list">
-                    <li><strong>Sign in with Google:</strong> Tap <em>Continue with Google</em> to authenticate with your Google account.</li>
-                    <li><strong>Register & Share Wish:</strong> During the registration window, enter your name and your Santa wish / gift hint to register.</li>
-                    <li><strong>Wait for Event Start:</strong> Once Admin reviews the list and starts the event, sign in again to draw your match. Signing in before start shows <em>Event not started yet</em>.</li>
-                    <li><strong>Scratch to Reveal:</strong> Tap <strong>Find My Match</strong>, scratch the card (or tap to reveal) to see your match and their gift hint.</li>
-                    <li><strong>Bring Your Gift:</strong> Have your gift ready and bring it on the event day.</li>
+                    <li><strong>Sign in with Google:</strong> Tap <em>Continue with Google</em>. Sessions auto-expire after 10 minutes and are isolated per browser tab.</li>
+                    <li><strong>Register & Share Wish:</strong> During the registration window, enter your name and your Santa wish / gift hint.</li>
+                    <li><strong>Wait for Event Start:</strong> Once Admin reviews the list and starts the event, sign in again to draw your match.</li>
+                    <li><strong>One-Time Match Reveal:</strong> Tap <strong>Find My Match</strong> and scratch to reveal your match. Once matched, you cannot draw another match unless Admin resets it.</li>
+                    <li><strong>Bring Your Gift:</strong> Bring your gift on the event day.</li>
                 </ol>
                 <div class="budget-highlight-box">
                     🎁 IMPORTANT: Expensive gifts are NOT required! A thoughtful, simple little gift is more than enough.
@@ -1383,7 +1414,6 @@
         </div>
     </div>
 
-    <!-- Firebase SDK v13.4.0 -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
         import {
@@ -1391,7 +1421,9 @@
             GoogleAuthProvider,
             signInWithPopup,
             signOut,
-            onAuthStateChanged
+            onAuthStateChanged,
+            setPersistence,
+            browserSessionPersistence
         } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
         import {
             getFirestore,
@@ -1418,23 +1450,45 @@
         };
 
         const ADMIN_PIN = "8591";
+        const APPS_SCRIPT_MAIL_URL = "https://script.google.com/macros/s/AKfycbwpu5oJG3LRzhRgvjcUNq1_C3gq-JLDq8q7vG-c7L-qVvPp-fiKDnqZhXhIt5EwJG3dPg/exec";
+        const SESSION_TIMEOUT_MS = 10 * 60 * 1000; // 10 minutes
+        const TAB_SESSION_KEY = "santa_tab_session_expires_" + Math.random().toString(36).slice(2, 10);
 
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const googleProvider = new GoogleAuthProvider();
+        googleProvider.setCustomParameters({ prompt: "select_account" });
         const db = getFirestore(app);
 
-        // Firestore Collections & Config Doc
+        // Isolate authentication state per browser tab
+        setPersistence(auth, browserSessionPersistence).catch(() => {});
+
         const registrationsCol = collection(db, "registrations");
         const selectedCol = collection(db, "selected");
         const eventSettingsDocRef = doc(db, "event_settings", "event_config");
 
-        // Medihelp Logo fallback
         const medihelpLogoImg = document.getElementById("medihelp-logo-img");
         const deptLogoBox = document.getElementById("dept-logo-box");
         medihelpLogoImg.addEventListener("error", () => {
             deptLogoBox.style.display = "none";
         });
+
+        async function sendSantaEmail(payload) {
+            if (!APPS_SCRIPT_MAIL_URL) return;
+            try {
+                await fetch(APPS_SCRIPT_MAIL_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({
+                        ...payload,
+                        appUrl: window.location.origin + window.location.pathname
+                    })
+                });
+            } catch (err) {
+                console.warn("Mail trigger warning:", err);
+            }
+        }
 
         // Audio & SFX
         const xmasAudio = document.getElementById("xmas-audio");
@@ -1520,7 +1574,6 @@
             }
         });
 
-        // Theme Selector
         const themeSelect = document.getElementById("theme-select");
         const themeClasses = ["theme-midnight", "theme-candycane", "theme-aurora", "theme-berry", "theme-workshop"];
         themeSelect.addEventListener("change", () => {
@@ -1530,19 +1583,20 @@
             if (chosen !== "festive") document.body.classList.add(`theme-${chosen}`);
         });
 
-        // App State
+        // State
         let currentGoogleUser = null;
+        let sessionExpiresAt = null;
         let registeredUsers = [];
         let selectedRecords = [];
         let eventConfig = {
             eventDate: "",
-            eventStarted: false,
+            eventStatus: "registration", // "registration" | "started" | "closed"
             regStart: "",
             regEnd: ""
         };
         let countdownInterval = null;
 
-        // DOM Elements
+        // DOM
         const googleLoginBtn = document.getElementById("google-login-btn");
         const googleLogoutBtn = document.getElementById("google-logout-btn");
         const signedOutBox = document.getElementById("signed-out-box");
@@ -1550,6 +1604,7 @@
         const googleUserPhoto = document.getElementById("google-user-photo");
         const googleUserName = document.getElementById("google-user-name");
         const googleUserEmail = document.getElementById("google-user-email");
+        const sessionTimerLabel = document.getElementById("session-timer-label");
         const registrationFormBox = document.getElementById("registration-form-box");
         const regDisplayName = document.getElementById("reg-display-name");
         const regSantaWish = document.getElementById("reg-santa-wish");
@@ -1571,7 +1626,6 @@
         const countdownDisplay = document.getElementById("countdown-display");
         const endEventDate = document.getElementById("end-event-date");
 
-        // Scratch Card Elements
         const scratchStage = document.getElementById("scratch-stage");
         const scratchCanvas = document.getElementById("scratch-canvas");
         const scratchCtx = scratchCanvas.getContext("2d");
@@ -1580,12 +1634,29 @@
         let isScratching = false;
         let isScratchedRevealed = false;
 
-        // How To Use Modal
         const howToModal = document.getElementById("how-to-modal");
         document.getElementById("how-to-use-btn").addEventListener("click", () => { playClickSfx(); howToModal.classList.add("open"); });
         document.getElementById("close-how-to-btn").addEventListener("click", () => { playClickSfx(); howToModal.classList.remove("open"); });
         document.getElementById("got-it-btn").addEventListener("click", () => { playClickSfx(); howToModal.classList.remove("open"); });
         howToModal.addEventListener("click", (e) => { if (e.target === howToModal) howToModal.classList.remove("open"); });
+
+        // Edit Modal Elements
+        const editUserModal = document.getElementById("edit-user-modal");
+        const editUserIdInput = document.getElementById("edit-user-id");
+        const editUserNameInput = document.getElementById("edit-user-name");
+        const editUserEmailInput = document.getElementById("edit-user-email");
+        const editUserWishInput = document.getElementById("edit-user-wish");
+        const saveEditUserBtn = document.getElementById("save-edit-user-btn");
+        const cancelEditUserBtn = document.getElementById("cancel-edit-user-btn");
+        const closeEditUserBtn = document.getElementById("close-edit-user-btn");
+
+        function closeEditModal() {
+            playClickSfx();
+            editUserModal.classList.remove("open");
+        }
+        cancelEditUserBtn.addEventListener("click", closeEditModal);
+        closeEditUserBtn.addEventListener("click", closeEditModal);
+        editUserModal.addEventListener("click", (e) => { if (e.target === editUserModal) closeEditModal(); });
 
         // Admin Elements
         const openAdminBtn = document.getElementById("open-admin-btn");
@@ -1594,7 +1665,8 @@
         const saveDateBtn = document.getElementById("save-date-btn");
         const adminEventStateLabel = document.getElementById("admin-event-state-label");
         const startEventBtn = document.getElementById("start-event-btn");
-        const stopEventBtn = document.getElementById("stop-event-btn");
+        const pauseEventBtn = document.getElementById("pause-event-btn");
+        const closeEventBtn = document.getElementById("close-event-btn");
         const regStartInput = document.getElementById("reg-start-input");
         const regEndInput = document.getElementById("reg-end-input");
         const saveRegWindowBtn = document.getElementById("save-reg-window-btn");
@@ -1641,32 +1713,57 @@
             return `${days}d ${hours}h ${minutes}m ${seconds}s`;
         }
 
+        function formatMinSec(ms) {
+            const totalSec = Math.max(0, Math.floor(ms / 1000));
+            const m = Math.floor(totalSec / 60);
+            const s = totalSec % 60;
+            return `${m}m ${String(s).padStart(2, "0")}s`;
+        }
+
         function updateScheduleUI() {
             eventDateBadge.textContent = formatEventDate(eventConfig.eventDate);
             endEventDate.textContent = eventConfig.eventDate
                 ? `${formatEventDate(eventConfig.eventDate)} — Have your gift ready & bring it on that day! 🎁`
                 : "📅 Gift Exchange Date will be shared by Admin soon!";
 
-            if (eventConfig.eventStarted) {
+            phaseBadge.classList.remove("live", "closed");
+
+            if (eventConfig.eventStatus === "started") {
                 phaseBadge.textContent = "🎄 Event Started — Find Match";
                 phaseBadge.classList.add("live");
                 adminEventStateLabel.textContent = "🟢 Event Started (Live)";
                 adminEventStateLabel.className = "event-status-text started";
-                startEventBtn.style.display = "none";
-                stopEventBtn.style.display = "inline-block";
+            } else if (eventConfig.eventStatus === "closed") {
+                phaseBadge.textContent = "🔒 Event Closed";
+                phaseBadge.classList.add("closed");
+                adminEventStateLabel.textContent = "🔴 Event Closed";
+                adminEventStateLabel.className = "event-status-text closed";
             } else {
                 phaseBadge.textContent = "📝 Registration Phase";
-                phaseBadge.classList.remove("live");
-                adminEventStateLabel.textContent = "⏸ Not Started Yet";
+                adminEventStateLabel.textContent = "⏸ Not Started / Paused";
                 adminEventStateLabel.className = "event-status-text not-started";
-                startEventBtn.style.display = "inline-block";
-                stopEventBtn.style.display = "none";
             }
 
             const now = Date.now();
+
+            // 10-minute session countdown
+            if (currentGoogleUser && sessionExpiresAt) {
+                const remSession = sessionExpiresAt - now;
+                if (remSession <= 0) {
+                    signOut(auth).catch(() => {});
+                    sessionExpiresAt = null;
+                    sessionStorage.removeItem(TAB_SESSION_KEY);
+                    setAlert("warn-msg", "⏱️ Your 10-minute session expired. Please sign in with Google again.");
+                    return;
+                }
+                sessionTimerLabel.textContent = `⏱️ Session expires in: ${formatMinSec(remSession)}`;
+            }
+
             const regStatus = getRegistrationWindowStatus();
 
-            if (!eventConfig.eventStarted) {
+            if (eventConfig.eventStatus === "closed") {
+                countdownDisplay.innerHTML = `🔒 This Secret Santa event is now <strong>Closed</strong>.`;
+            } else if (eventConfig.eventStatus !== "started") {
                 if (!regStatus.open && regStatus.reason === "not_open_yet") {
                     countdownDisplay.innerHTML = `⏳ Registration opens in: <span class="countdown-nums">${formatRemaining(regStatus.targetMs - now)}</span>`;
                 } else if (!regStatus.open && regStatus.reason === "closed") {
@@ -1698,9 +1795,13 @@
         onSnapshot(eventSettingsDocRef, (docSnap) => {
             if (docSnap.exists()) {
                 const d = docSnap.data();
+                let status = d.eventStatus;
+                if (!status) {
+                    status = d.eventStarted ? "started" : "registration";
+                }
                 eventConfig = {
                     eventDate: d.eventDate || "",
-                    eventStarted: Boolean(d.eventStarted),
+                    eventStatus: status,
                     regStart: d.regStart || "",
                     regEnd: d.regEnd || ""
                 };
@@ -1710,6 +1811,8 @@
             }
             startScheduleLoop();
             refreshUserFlowState();
+        }, (err) => {
+            console.warn("Settings listener warning:", err);
         });
 
         const qRegs = query(registrationsCol, orderBy("name"));
@@ -1723,9 +1826,9 @@
             renderAdminList();
             refreshUserFlowState();
         }, (error) => {
-            console.error("Firestore Error:", error);
-            dbStatus.innerHTML = `🔴 Connection Error - Check Firestore Rules`;
-            dbStatus.style.color = "#ff6b6b";
+            console.error("Firestore Registrations Error:", error);
+            dbStatus.innerHTML = `🟡 Limited Read Access — Sign in with Google`;
+            dbStatus.style.color = "#ffd166";
         });
 
         onSnapshot(selectedCol, (snapshot) => {
@@ -1736,28 +1839,48 @@
             updateAdminProgress();
             renderAdminList();
             refreshUserFlowState();
-        });
+        }, () => {});
 
-        // Google Auth Listener
-        onAuthStateChanged(auth, (user) => {
-            currentGoogleUser = user || null;
-            if (currentGoogleUser) {
-                signedOutBox.style.display = "none";
-                signedInBox.style.display = "block";
-                googleUserName.textContent = currentGoogleUser.displayName || "Google User";
-                googleUserEmail.textContent = currentGoogleUser.email || "";
-                googleUserPhoto.src = currentGoogleUser.photoURL || "";
-                googleUserPhoto.style.display = currentGoogleUser.photoURL ? "block" : "none";
-                if (!regDisplayName.value.trim()) {
-                    regDisplayName.value = currentGoogleUser.displayName || "";
-                }
-            } else {
+        // Auth State Listener with 10-minute session expiry
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) {
+                currentGoogleUser = null;
+                sessionExpiresAt = null;
+                sessionStorage.removeItem(TAB_SESSION_KEY);
                 signedOutBox.style.display = "block";
                 signedInBox.style.display = "none";
                 registrationFormBox.style.display = "none";
                 nextBtn.style.display = "none";
                 showStep("step-1");
+                refreshUserFlowState();
+                return;
             }
+
+            let exp = Number(sessionStorage.getItem(TAB_SESSION_KEY) || "0");
+            if (!exp) {
+                exp = Date.now() + SESSION_TIMEOUT_MS;
+                sessionStorage.setItem(TAB_SESSION_KEY, String(exp));
+            }
+
+            if (Date.now() >= exp) {
+                sessionStorage.removeItem(TAB_SESSION_KEY);
+                await signOut(auth).catch(() => {});
+                setAlert("warn-msg", "⏱️ Session expired after 10 minutes. Please sign in again.");
+                return;
+            }
+
+            currentGoogleUser = user;
+            sessionExpiresAt = exp;
+            signedOutBox.style.display = "none";
+            signedInBox.style.display = "block";
+            googleUserName.textContent = user.displayName || "Google User";
+            googleUserEmail.textContent = user.email || "";
+            googleUserPhoto.src = user.photoURL || "";
+            googleUserPhoto.style.display = user.photoURL ? "block" : "none";
+            if (!regDisplayName.value.trim()) {
+                regDisplayName.value = user.displayName || "";
+            }
+            updateScheduleUI();
             refreshUserFlowState();
         });
 
@@ -1765,7 +1888,12 @@
             playClickSfx();
             googleLoginBtn.disabled = true;
             try {
-                await signInWithPopup(auth, googleProvider);
+                await setPersistence(auth, browserSessionPersistence);
+                const cred = await signInWithPopup(auth, googleProvider);
+                const exp = Date.now() + SESSION_TIMEOUT_MS;
+                sessionStorage.setItem(TAB_SESSION_KEY, String(exp));
+                sessionExpiresAt = exp;
+                currentGoogleUser = cred.user;
             } catch (err) {
                 if (err.code !== "auth/popup-closed-by-user") {
                     setAlert("error-msg", "❌ Google sign-in failed: " + err.message);
@@ -1776,10 +1904,12 @@
 
         googleLogoutBtn.addEventListener("click", async () => {
             playClickSfx();
+            sessionStorage.removeItem(TAB_SESSION_KEY);
+            sessionExpiresAt = null;
             try {
                 await signOut(auth);
             } catch (err) {
-                alert("Sign out error: " + err.message);
+                console.warn("Sign out warning:", err);
             }
         });
 
@@ -1788,6 +1918,14 @@
             return registeredUsers.find(u =>
                 u.id === currentGoogleUser.uid ||
                 (currentGoogleUser.email && u.email && u.email.toLowerCase() === currentGoogleUser.email.toLowerCase())
+            ) || null;
+        }
+
+        function findMatchForUser(userReg) {
+            if (!userReg) return null;
+            return selectedRecords.find(s =>
+                s.giverId === userReg.id ||
+                (userReg.email && s.giverEmail && s.giverEmail.toLowerCase() === userReg.email.toLowerCase())
             ) || null;
         }
 
@@ -1804,13 +1942,20 @@
         }
 
         function refreshUserFlowState() {
+            if (eventConfig.eventStatus === "closed") {
+                registrationFormBox.style.display = "none";
+                nextBtn.style.display = "none";
+                setAlert("error-msg", "🔒 Event is closed. No new registrations or draws are available.");
+                return;
+            }
+
             if (!currentGoogleUser) {
                 registrationFormBox.style.display = "none";
                 nextBtn.style.display = "none";
                 const regStatus = getRegistrationWindowStatus();
-                if (!eventConfig.eventStarted && !regStatus.open) {
+                if (eventConfig.eventStatus !== "started" && !regStatus.open) {
                     setAlert("warn-msg", regStatus.reason === "not_open_yet"
-                        ? "⏳ Registration is not open yet. Please check back during the registration time period."
+                        ? "⏳ Registration is not open yet. Please check back during the registration window."
                         : "🔒 Registration period has ended. Waiting for Admin to start the event.");
                 } else {
                     setAlert(null, "");
@@ -1821,27 +1966,31 @@
             const existingReg = findCurrentUserRegistration();
             const regStatus = getRegistrationWindowStatus();
 
-            // Case A: User is already registered
             if (existingReg) {
                 registrationFormBox.style.display = "none";
 
-                if (!eventConfig.eventStarted) {
+                if (eventConfig.eventStatus !== "started") {
                     nextBtn.style.display = "none";
-                    setAlert("success-msg", `✅ You are registered as "${existingReg.name}"! Event is not started yet — Admin will review the list and start the event soon. Come back and sign in with Google once the event starts!`);
+                    setAlert("success-msg", `✅ You are registered as "${existingReg.name}"! Event is not started yet — Admin will review the list and start the event soon.`);
                     return;
                 }
 
-                // Event is started!
+                const existingMatch = findMatchForUser(existingReg);
                 nextBtn.style.display = "block";
                 nextBtn.disabled = false;
-                setAlert("info-msg", `🎄 Event is started! Registered as "${existingReg.name}". Tap below to find your Secret Santa match.`);
+                if (existingMatch) {
+                    nextBtn.textContent = "View My Revealed Match ➔";
+                    setAlert("info-msg", `🎁 You have already found your Secret Santa match! Tap below to view your saved match (re-drawing is disabled).`);
+                } else {
+                    nextBtn.textContent = "Continue to Match ➔";
+                    setAlert("info-msg", `🎄 Event is started! Registered as "${existingReg.name}". Tap below to find your Secret Santa match.`);
+                }
                 return;
             }
 
-            // Case B: User is NOT registered yet
             nextBtn.style.display = "none";
 
-            if (eventConfig.eventStarted) {
+            if (eventConfig.eventStatus === "started") {
                 registrationFormBox.style.display = "none";
                 setAlert("error-msg", "⚠️ Event has already started and your account is not on the approved registration list.");
                 return;
@@ -1861,8 +2010,12 @@
 
         saveRegistrationBtn.addEventListener("click", async () => {
             if (!currentGoogleUser) return;
+            if (eventConfig.eventStatus !== "registration") {
+                refreshUserFlowState();
+                return;
+            }
             const regStatus = getRegistrationWindowStatus();
-            if (eventConfig.eventStarted || !regStatus.open) {
+            if (!regStatus.open) {
                 refreshUserFlowState();
                 return;
             }
@@ -1886,6 +2039,15 @@
                     photoURL: currentGoogleUser.photoURL || "",
                     registeredAt: new Date().toISOString()
                 });
+
+                await sendSantaEmail({
+                    type: "registration",
+                    to: currentGoogleUser.email || "",
+                    name: nameVal,
+                    eventDate: eventConfig.eventDate || "To be announced",
+                    giftHint: wishVal
+                });
+
                 setAlert("success-msg", `🎉 Congratulations ${nameVal}! You are successfully registered for Secret Santa.`);
             } catch (err) {
                 alert("Registration failed: " + err.message);
@@ -1893,13 +2055,43 @@
             saveRegistrationBtn.disabled = false;
         });
 
+        function openMatchResultScreen(matchObj, instantSkipScratch = false) {
+            matchResult.textContent = matchObj.receiverName;
+            const receiverReg = registeredUsers.find(u => u.id === matchObj.receiverId || u.name === matchObj.receiverName);
+            const wishText = receiverReg && receiverReg.wish ? String(receiverReg.wish).trim() : "";
+
+            if (wishText) {
+                receiverHintBox.textContent = `🎁 Santa Wish / Gift Hint: ${wishText}`;
+                receiverHintBox.style.display = "block";
+            } else {
+                receiverHintBox.textContent = "";
+                receiverHintBox.style.display = "none";
+            }
+
+            showStep("step-4");
+            requestAnimationFrame(() => {
+                initScratchOverlay();
+                if (instantSkipScratch) {
+                    triggerScratchComplete();
+                }
+            });
+        }
+
         nextBtn.addEventListener("click", () => {
             const reg = findCurrentUserRegistration();
-            if (!reg || !eventConfig.eventStarted) {
+            if (!reg || eventConfig.eventStatus !== "started") {
                 refreshUserFlowState();
                 return;
             }
             playClickSfx();
+            const existingMatch = findMatchForUser(reg);
+            if (existingMatch) {
+                openMatchResultScreen({
+                    receiverId: existingMatch.receiverId,
+                    receiverName: existingMatch.receiverName
+                }, true);
+                return;
+            }
             selectedUserDisplay.textContent = reg.name;
             showStep("step-2");
         });
@@ -1913,7 +2105,6 @@
         continueEndBtn.addEventListener("click", () => { playClickSfx(); showStep("step-end"); });
         finishBtn.addEventListener("click", () => { playClickSfx(); showStep("step-1"); refreshUserFlowState(); });
 
-        // Scratch Card Setup & Logic
         function initScratchOverlay() {
             isScratchedRevealed = false;
             scratchCanvas.classList.remove("revealed");
@@ -1958,7 +2149,6 @@
             instantRevealBtn.style.display = "none";
             scratchHelperText.textContent = "🎉 Secret Match Revealed!";
             playRevealChimeSfx();
-
             confetti({ particleCount: 110, spread: 75, origin: { y: 0.6 } });
         }
 
@@ -2003,16 +2193,20 @@
         scratchCanvas.addEventListener("pointercancel", () => { isScratching = false; });
         instantRevealBtn.addEventListener("click", triggerScratchComplete);
 
-        // Select or Retrieve Match for Registered Google User
+        // One-time match draw: never re-draws if already matched
         async function selectOrGetMatch(giverReg) {
             const latestSnap = await getDocs(selectedCol);
             const currentSelected = latestSnap.docs.map(d => ({ id: d.id, ...d.data() }));
 
-            const existingForGiver = currentSelected.find(item => item.giverId === giverReg.id);
+            const existingForGiver = currentSelected.find(item =>
+                item.giverId === giverReg.id ||
+                (giverReg.email && item.giverEmail && item.giverEmail.toLowerCase() === giverReg.email.toLowerCase())
+            );
             if (existingForGiver) {
                 return {
                     receiverId: existingForGiver.receiverId,
-                    receiverName: existingForGiver.receiverName
+                    receiverName: existingForGiver.receiverName,
+                    isNewDraw: false
                 };
             }
 
@@ -2041,7 +2235,8 @@
 
             return {
                 receiverId: chosen.id,
-                receiverName: chosen.name
+                receiverName: chosen.name,
+                isNewDraw: true
             };
         }
 
@@ -2052,7 +2247,7 @@
                 refreshUserFlowState();
                 return;
             }
-            if (!eventConfig.eventStarted) {
+            if (eventConfig.eventStatus !== "started") {
                 showStep("step-1");
                 refreshUserFlowState();
                 return;
@@ -2064,6 +2259,11 @@
             findBtn.disabled = false;
 
             if (!matchObj) return;
+
+            if (!matchObj.isNewDraw) {
+                openMatchResultScreen(matchObj, true);
+                return;
+            }
 
             showStep("step-3");
 
@@ -2079,25 +2279,46 @@
                 loadingText.textContent = messages[msgIndex];
             }, 700);
 
-            setTimeout(() => {
+            setTimeout(async () => {
                 clearInterval(textInterval);
-                matchResult.textContent = matchObj.receiverName;
 
                 const receiverReg = registeredUsers.find(u => u.id === matchObj.receiverId || u.name === matchObj.receiverName);
                 const wishText = receiverReg && receiverReg.wish ? String(receiverReg.wish).trim() : "";
 
-                if (wishText) {
-                    receiverHintBox.textContent = `🎁 Santa Wish / Gift Hint: ${wishText}`;
-                    receiverHintBox.style.display = "block";
-                } else {
-                    receiverHintBox.textContent = "";
-                    receiverHintBox.style.display = "none";
+                if (giverReg.email) {
+                    await sendSantaEmail({
+                        type: "match_revealed",
+                        to: giverReg.email,
+                        name: giverReg.name,
+                        eventDate: eventConfig.eventDate || "To be announced",
+                        matchName: matchObj.receiverName,
+                        giftHint: wishText
+                    });
                 }
 
-                showStep("step-4");
-                requestAnimationFrame(() => initScratchOverlay());
+                openMatchResultScreen(matchObj, false);
             }, 2600);
         });
+
+        // Ensure Google user is signed in before Firestore write operations
+        async function ensureAuthenticatedForAdminWrite() {
+            if (auth.currentUser) {
+                currentGoogleUser = auth.currentUser;
+                return true;
+            }
+            try {
+                await setPersistence(auth, browserSessionPersistence);
+                const cred = await signInWithPopup(auth, googleProvider);
+                const exp = Date.now() + SESSION_TIMEOUT_MS;
+                sessionStorage.setItem(TAB_SESSION_KEY, String(exp));
+                sessionExpiresAt = exp;
+                currentGoogleUser = cred.user;
+                return true;
+            } catch (err) {
+                alert("Please sign in with Google first so Firebase allows Admin updates.");
+                return false;
+            }
+        }
 
         // Admin Panel
         openAdminBtn.addEventListener("click", () => {
@@ -2123,6 +2344,7 @@
 
         saveDateBtn.addEventListener("click", async () => {
             playClickSfx();
+            if (!(await ensureAuthenticatedForAdminWrite())) return;
             saveDateBtn.disabled = true;
             try {
                 await setDoc(eventSettingsDocRef, { eventDate: adminEventDateInput.value || "" }, { merge: true });
@@ -2139,10 +2361,27 @@
                 return;
             }
             playClickSfx();
+            if (!(await ensureAuthenticatedForAdminWrite())) return;
             if (!confirm("Start the Secret Santa event now? Registered members will be able to sign in and find their matches.")) return;
+
             startEventBtn.disabled = true;
             try {
-                await setDoc(eventSettingsDocRef, { eventStarted: true }, { merge: true });
+                await setDoc(eventSettingsDocRef, {
+                    eventStatus: "started",
+                    eventStarted: true
+                }, { merge: true });
+
+                for (const member of registeredUsers) {
+                    if (member.email) {
+                        await sendSantaEmail({
+                            type: "event_started",
+                            to: member.email,
+                            name: member.name || "Member",
+                            eventDate: eventConfig.eventDate || "To be announced"
+                        });
+                    }
+                }
+
                 alert("🎄 Secret Santa Event Started!");
             } catch (err) {
                 alert("Error starting event: " + err.message);
@@ -2150,18 +2389,39 @@
             startEventBtn.disabled = false;
         });
 
-        stopEventBtn.addEventListener("click", async () => {
+        pauseEventBtn.addEventListener("click", async () => {
             playClickSfx();
-            if (!confirm("Pause the event and return to Registration mode?")) return;
+            if (!(await ensureAuthenticatedForAdminWrite())) return;
+            if (!confirm("Pause the event and return to Registration phase?")) return;
             try {
-                await setDoc(eventSettingsDocRef, { eventStarted: false }, { merge: true });
+                await setDoc(eventSettingsDocRef, {
+                    eventStatus: "registration",
+                    eventStarted: false
+                }, { merge: true });
+                alert("⏸ Event paused (back to Registration phase).");
             } catch (err) {
-                alert("Error updating event state: " + err.message);
+                alert("Error pausing event: " + err.message);
+            }
+        });
+
+        closeEventBtn.addEventListener("click", async () => {
+            playClickSfx();
+            if (!(await ensureAuthenticatedForAdminWrite())) return;
+            if (!confirm("Close this Secret Santa event completely?")) return;
+            try {
+                await setDoc(eventSettingsDocRef, {
+                    eventStatus: "closed",
+                    eventStarted: false
+                }, { merge: true });
+                alert("🔒 Event closed.");
+            } catch (err) {
+                alert("Error closing event: " + err.message);
             }
         });
 
         saveRegWindowBtn.addEventListener("click", async () => {
             playClickSfx();
+            if (!(await ensureAuthenticatedForAdminWrite())) return;
             try {
                 await setDoc(eventSettingsDocRef, {
                     regStart: regStartInput.value || "",
@@ -2175,6 +2435,7 @@
 
         clearRegWindowBtn.addEventListener("click", async () => {
             playClickSfx();
+            if (!(await ensureAuthenticatedForAdminWrite())) return;
             regStartInput.value = "";
             regEndInput.value = "";
             try {
@@ -2193,10 +2454,50 @@
             await batch.commit();
         }
 
+        window.openEditMemberModal = (userId) => {
+            playClickSfx();
+            const user = registeredUsers.find(u => u.id === userId);
+            if (!user) return;
+            editUserIdInput.value = user.id;
+            editUserNameInput.value = user.name || "";
+            editUserEmailInput.value = user.email || "";
+            editUserWishInput.value = user.wish || "";
+            editUserModal.classList.add("open");
+        };
+
+        saveEditUserBtn.addEventListener("click", async () => {
+            playClickSfx();
+            if (!(await ensureAuthenticatedForAdminWrite())) return;
+            const userId = editUserIdInput.value;
+            const newName = editUserNameInput.value.trim();
+            const newEmail = editUserEmailInput.value.trim();
+            const newWish = editUserWishInput.value.trim();
+
+            if (!newName) {
+                alert("Name cannot be empty!");
+                return;
+            }
+
+            saveEditUserBtn.disabled = true;
+            try {
+                await updateDoc(doc(db, "registrations", userId), {
+                    name: newName,
+                    email: newEmail,
+                    wish: newWish
+                });
+                editUserModal.classList.remove("open");
+                alert("Member details updated!");
+            } catch (err) {
+                alert("Error updating member: " + err.message);
+            }
+            saveEditUserBtn.disabled = false;
+        });
+
         window.removeRegisteredUser = async (userId, encodedName) => {
             playClickSfx();
+            if (!(await ensureAuthenticatedForAdminWrite())) return;
             const userName = decodeURIComponent(encodedName);
-            if (!confirm(`Remove "${userName}" from the registered list? Match selections will also be reset so pools stay fair.`)) return;
+            if (!confirm(`Remove "${userName}" from the registered list? Match selections will also be reset.`)) return;
             try {
                 await deleteDoc(doc(db, "registrations", userId));
                 await clearSelectedCollection();
@@ -2207,6 +2508,7 @@
 
         window.unlockUserMatch = async (userId) => {
             playClickSfx();
+            if (!(await ensureAuthenticatedForAdminWrite())) return;
             try {
                 const snap = await getDocs(selectedCol);
                 const batch = writeBatch(db);
@@ -2214,6 +2516,7 @@
                     if (docSnap.data().giverId === userId) batch.delete(docSnap.ref);
                 });
                 await batch.commit();
+                alert("User match reset! They can draw again.");
             } catch (err) {
                 alert("Error resetting user match: " + err.message);
             }
@@ -2221,6 +2524,7 @@
 
         resetMatchesBtn.addEventListener("click", async () => {
             playClickSfx();
+            if (!(await ensureAuthenticatedForAdminWrite())) return;
             if (!confirm("Reset all drawn matches? Everyone will draw again when they click Find My Match.")) return;
             try {
                 await clearSelectedCollection();
@@ -2233,7 +2537,7 @@
         function updateAdminProgress() {
             const total = registeredUsers.length;
             const matchedCount = selectedRecords.length;
-            const pct = total > 0 ? Math.round((matchedCount / total) * 100) : 0;
+            const pct = total > 0 ? Math.min(100, Math.round((matchedCount / total) * 100)) : 0;
             adminProgressLabel.textContent = `Registered: ${total} | Matched: ${matchedCount}`;
             adminProgressPct.textContent = `${pct}%`;
             adminProgressFill.style.width = `${pct}%`;
@@ -2276,7 +2580,8 @@
                         ${u.wish ? `<span class="admin-user-wish">🎁 Wish: ${u.wish}</span>` : ""}
                     </div>
                     <div class="admin-row-actions">
-                        ${hasMatched ? `<button class="unlock-btn" onclick="unlockUserMatch('${u.id}')" title="Re-draw match for this user">🔄</button>` : ""}
+                        <button class="edit-btn" onclick="openEditMemberModal('${u.id}')" title="Edit member">✏️</button>
+                        ${hasMatched ? `<button class="unlock-btn" onclick="unlockUserMatch('${u.id}')" title="Reset match for this user">🔄</button>` : ""}
                         <button class="delete-btn" onclick="removeRegisteredUser('${u.id}', '${encodedName}')" title="Remove user">✕</button>
                     </div>
                 `;
