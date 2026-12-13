@@ -1204,7 +1204,6 @@
             deptLogoBox.style.display = "none";
         });
 
-        // Secret Admin Trigger on Left & Right Christmas Tree Top Stars
         document.querySelectorAll(".tree-top-star").forEach(starEl => {
             starEl.addEventListener("click", (e) => {
                 e.stopPropagation();
@@ -1234,7 +1233,6 @@
             });
         }
 
-        // Audio & SFX
         const xmasAudio = document.getElementById("xmas-audio");
         const soundBtn = document.getElementById("sound-toggle-btn");
         let isMuted = false;
@@ -1327,7 +1325,23 @@
             if (chosen !== "festive") document.body.classList.add(`theme-${chosen}`);
         });
 
-        // State
+        function parseLocalDateTimeMs(dtStr) {
+            if (!dtStr || typeof dtStr !== "string") return null;
+            const m = dtStr.trim().match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/);
+            if (m) {
+                const year = Number(m[1]);
+                const month = Number(m[2]) - 1;
+                const day = Number(m[3]);
+                const hour = Number(m[4]);
+                const min = Number(m[5]);
+                const sec = Number(m[6] || "0");
+                const d = new Date(year, month, day, hour, min, sec, 0);
+                return isNaN(d.getTime()) ? null : d.getTime();
+            }
+            const fallback = new Date(dtStr).getTime();
+            return isNaN(fallback) ? null : fallback;
+        }
+
         let currentGoogleUser = null;
         let sessionExpiresAt = null;
         let registeredUsers = [];
@@ -1342,7 +1356,6 @@
         };
         let countdownInterval = null;
 
-        // DOM
         const googleLoginBtn = document.getElementById("google-login-btn");
         const googleLogoutBtn = document.getElementById("google-logout-btn");
         const signedOutBox = document.getElementById("signed-out-box");
@@ -1409,16 +1422,16 @@
 
         function getRegistrationWindowStatus() {
             const now = Date.now();
-            const startMs = eventConfig.regStart ? new Date(eventConfig.regStart).getTime() : null;
-            const endMs = eventConfig.regEnd ? new Date(eventConfig.regEnd).getTime() : null;
+            const startMs = parseLocalDateTimeMs(eventConfig.regStart);
+            const endMs = parseLocalDateTimeMs(eventConfig.regEnd);
 
-            if (startMs && !isNaN(startMs) && now < startMs) {
+            if (startMs !== null && now < startMs) {
                 return { open: false, reason: "not_open_yet", targetMs: startMs };
             }
-            if (endMs && !isNaN(endMs) && now > endMs) {
+            if (endMs !== null && now > endMs) {
                 return { open: false, reason: "closed", targetMs: endMs };
             }
-            return { open: true, reason: "open", targetMs: endMs && !isNaN(endMs) ? endMs : null };
+            return { open: true, reason: "open", targetMs: endMs };
         }
 
         function canUserEditRegistration() {
@@ -1501,6 +1514,8 @@
             } else {
                 countdownDisplay.innerHTML = `🎄 <span class="countdown-nums">Event is LIVE — Find your Secret Santa match!</span>`;
             }
+
+            refreshUserFlowState();
         }
 
         function startScheduleLoop() {
@@ -1509,7 +1524,6 @@
             countdownInterval = setInterval(updateScheduleUI, 1000);
         }
 
-        // Firestore Listeners
         onSnapshot(eventSettingsDocRef, (docSnap) => {
             if (docSnap.exists()) {
                 const d = docSnap.data();
@@ -1526,7 +1540,6 @@
                 };
             }
             startScheduleLoop();
-            refreshUserFlowState();
         }, (err) => {
             console.warn("Settings listener warning:", err);
         });
@@ -1602,7 +1615,6 @@
                 regDisplayName.value = user.displayName || "";
             }
             updateScheduleUI();
-            refreshUserFlowState();
         });
 
         googleLoginBtn.addEventListener("click", async () => {
@@ -1720,7 +1732,6 @@
                     regCardWish.style.display = "none";
                 }
 
-                // Edit button is ONLY visible during active registration period
                 editMyRegBtn.style.display = allowEditNow ? "block" : "none";
 
                 if (eventConfig.eventStatus !== "started") {
