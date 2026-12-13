@@ -1,1 +1,1193 @@
-test
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚙️ Santa Admin Control - Medihelp</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Noto+Sans+Sinhala:wght@400;600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #ffd166;
+            --primary: #d90429;
+            --secondary: #2b9348;
+            --bg-gradient: radial-gradient(circle at top, #152e23 0%, #240810 58%, #090306 100%);
+            --glass: rgba(20, 10, 15, 0.84);
+            --glass-border: rgba(255, 209, 102, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', 'Noto Sans Sinhala', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: #fff;
+            min-height: 100vh;
+            padding: 28px 16px 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .admin-shell {
+            width: 100%;
+            max-width: 660px;
+            background: var(--glass);
+            backdrop-filter: blur(18px);
+            border: 1.5px solid var(--glass-border);
+            border-radius: 26px;
+            padding: 24px 20px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+        }
+
+        .top-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            padding-bottom: 14px;
+            margin-bottom: 16px;
+        }
+
+        .top-header h1 {
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 32px;
+            color: var(--gold);
+            letter-spacing: 0.8px;
+        }
+
+        .header-sub {
+            font-size: 12px;
+            color: #cbd5e1;
+        }
+
+        .back-link-btn {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #fff;
+            padding: 8px 14px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .back-link-btn:hover {
+            background: rgba(255, 209, 102, 0.2);
+            color: var(--gold);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .stat-card {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .stat-val {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .stat-lbl {
+            font-size: 11px;
+            color: #cbd5e1;
+            margin-top: 2px;
+        }
+
+        .progress-card {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 14px;
+            padding: 10px 14px;
+            margin-bottom: 14px;
+        }
+
+        .progress-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #2b9348, var(--gold));
+            transition: width 0.3s ease;
+        }
+
+        .admin-section-box {
+            background: rgba(0, 0, 0, 0.38);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 14px;
+        }
+
+        .admin-label {
+            font-size: 13px;
+            color: var(--gold);
+            font-weight: 700;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .admin-hint {
+            font-size: 11.5px;
+            color: #cbd5e1;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .preset-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+
+        .preset-chip {
+            background: rgba(255, 209, 102, 0.14);
+            border: 1px solid rgba(255, 209, 102, 0.35);
+            color: var(--gold);
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .preset-chip:hover {
+            background: rgba(255, 209, 102, 0.28);
+        }
+
+        input[type="text"], input[type="email"], input[type="date"], input[type="datetime-local"], textarea {
+            width: 100%;
+            padding: 10px 13px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(0, 0, 0, 0.45);
+            color: #fff;
+            font-size: 13px;
+            outline: none;
+        }
+
+        input[type="date"]::-webkit-calendar-picker-indicator,
+        input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+            cursor: pointer;
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--gold);
+        }
+
+        .flex-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .flex-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 14px;
+            border: none;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #d90429, #9b001c);
+            border: 1px solid var(--gold);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.08);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #f1f5f9;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-export {
+            background: rgba(16, 185, 129, 0.22);
+            border: 1px solid rgba(110, 231, 183, 0.55);
+            color: #d1fae5;
+        }
+
+        .event-control-banner {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 12px;
+            padding: 12px;
+            margin-top: 10px;
+        }
+
+        .event-status-text {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .event-status-text.started { color: #74c69d; }
+        .event-status-text.not-started { color: #fcd34d; }
+        .event-status-text.closed { color: #ff758f; }
+
+        .event-action-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .btn-start-event {
+            background: linear-gradient(45deg, #2b9348, #52b788);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 9px 6px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-pause-event {
+            background: rgba(217, 119, 6, 0.32);
+            border: 1px solid rgba(253, 230, 138, 0.6);
+            color: #fef08a;
+            border-radius: 10px;
+            padding: 9px 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-close-event {
+            background: rgba(217, 4, 41, 0.34);
+            border: 1px solid rgba(255, 77, 109, 0.65);
+            color: #ffccd5;
+            border-radius: 10px;
+            padding: 9px 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-clear-event {
+            background: rgba(59, 130, 246, 0.28);
+            border: 1px solid rgba(147, 197, 253, 0.6);
+            color: #dbeafe;
+            border-radius: 10px;
+            padding: 9px 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .tabs-bar {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 9px 10px;
+            border-radius: 11px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.06);
+            color: #e2e8f0;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .tab-btn.active {
+            background: rgba(255, 209, 102, 0.22);
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .admin-list {
+            max-height: 290px;
+            overflow-y: auto;
+            margin: 8px 0 12px;
+            background: rgba(0, 0, 0, 0.42);
+            border-radius: 14px;
+            padding: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .admin-list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 12.5px;
+        }
+
+        .admin-user-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+
+        .admin-user-name-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            font-weight: 600;
+        }
+
+        .admin-user-sub {
+            font-size: 11px;
+            color: #cbd5e1;
+            word-break: break-word;
+        }
+
+        .admin-user-wish {
+            font-size: 11px;
+            color: #fde68a;
+            word-break: break-word;
+        }
+
+        .badge {
+            font-size: 10px;
+            padding: 2px 7px;
+            border-radius: 10px;
+            background: #2b9348;
+            color: #fff;
+        }
+
+        .badge.pending { background: #555; }
+
+        .admin-row-actions {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+
+        .edit-btn {
+            background: rgba(59, 130, 246, 0.24);
+            border: 1px solid rgba(147, 197, 253, 0.55);
+            color: #dbeafe;
+            padding: 5px 8px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 11px;
+        }
+
+        .unlock-btn {
+            background: rgba(255, 209, 102, 0.22);
+            border: 1px solid rgba(255, 209, 102, 0.55);
+            color: var(--gold);
+            padding: 5px 8px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 11px;
+        }
+
+        .delete-btn {
+            background: #d90429;
+            border: none;
+            color: white;
+            padding: 5px 9px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 11.5px;
+        }
+
+        .toast-banner {
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            background: rgba(20, 40, 30, 0.95);
+            border: 1px solid #74c69d;
+            color: #d8f3dc;
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+            display: none;
+            z-index: 90;
+        }
+
+        .toast-banner.show {
+            display: block;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.78);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            z-index: 70;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-card {
+            background: #1b0a10;
+            border: 1.5px solid var(--gold);
+            border-radius: 22px;
+            width: 100%;
+            max-width: 470px;
+            padding: 22px 20px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            padding-bottom: 10px;
+        }
+
+        .modal-header h2 {
+            font-size: 17px;
+            color: var(--gold);
+        }
+
+        .modal-close-x {
+            background: rgba(255, 255, 255, 0.12);
+            border: none;
+            color: #fff;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 540px) {
+            .stats-grid { grid-template-columns: 1fr; }
+            .flex-2col { grid-template-columns: 1fr; }
+            .event-action-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="admin-shell">
+        <div class="top-header">
+            <div>
+                <h1>⚙️ Santa Admin Panel</h1>
+                <div class="header-sub" id="admin-live-header-preview">Active Banner: 🏥 Central Warehouse</div>
+            </div>
+            <a href="./index.html" class="back-link-btn">← Back to User App</a>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-val" id="stat-reg-count">0</div>
+                <div class="stat-lbl">Registered</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-val" id="stat-matched-count">0</div>
+                <div class="stat-lbl">Matched</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-val" id="stat-pending-count">0</div>
+                <div class="stat-lbl">Pending Match</div>
+            </div>
+        </div>
+
+        <div class="progress-card">
+            <div class="progress-top">
+                <span id="admin-progress-label">Registered: 0 | Matched: 0</span>
+                <span id="admin-progress-pct">0%</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="admin-progress-fill"></div>
+            </div>
+        </div>
+
+        <!-- Top Banner / Department Label Control -->
+        <div class="admin-section-box">
+            <span class="admin-label">🏥 Top Banner Location / Department Label</span>
+            <p class="admin-hint">Whatever you save here updates the top badge on <strong>index.html</strong> (e.g., Central Warehouse, Horana Branch, Pharmacy Team).</p>
+            <div class="preset-row">
+                <button type="button" class="preset-chip" data-preset="Central Warehouse">Central Warehouse</button>
+                <button type="button" class="preset-chip" data-preset="Horana Branch">Horana Branch</button>
+                <button type="button" class="preset-chip" data-preset="Pharmacy & Stores">Pharmacy & Stores</button>
+                <button type="button" class="preset-chip" data-preset="Medihelp Team">Medihelp Team</button>
+            </div>
+            <div class="flex-row">
+                <input type="text" id="admin-header-label-input" placeholder="e.g. Central Warehouse" style="flex: 1; min-width: 180px;">
+                <button type="button" id="save-header-label-btn" class="btn btn-primary">Save Top Label</button>
+            </div>
+        </div>
+
+        <!-- Event Control -->
+        <div class="admin-section-box">
+            <span class="admin-label">🚀 Event Control (Start / Pause / Close / Clear)</span>
+            <p class="admin-hint">Click <strong>Start</strong> to open match drawing for registered users. State stays right here without jumping back.</p>
+
+            <div class="flex-row" style="margin-bottom: 8px;">
+                <input type="date" id="admin-event-date" style="flex: 1; min-width: 160px;">
+                <button type="button" id="save-date-btn" class="btn btn-primary">Save Date</button>
+            </div>
+
+            <div class="event-control-banner">
+                <div>
+                    <div style="font-size: 10.5px; color: #cbd5e1;">Current Event State:</div>
+                    <div id="admin-event-state-label" class="event-status-text not-started">⏸ Registration Phase</div>
+                </div>
+                <div class="event-action-grid">
+                    <button type="button" id="start-event-btn" class="btn-start-event">▶ Start</button>
+                    <button type="button" id="pause-event-btn" class="btn-pause-event">⏸ Pause</button>
+                    <button type="button" id="close-event-btn" class="btn-close-event">⏹ Close</button>
+                    <button type="button" id="clear-event-btn" class="btn-clear-event">🧹 Clear</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Registration Period -->
+        <div class="admin-section-box">
+            <span class="admin-label">🕒 Registration Time Period</span>
+            <p class="admin-hint">Users can register and edit their Name/Wish only while this period is active (and event is not started/closed). Leave blank for open registration until Start.</p>
+            <div class="flex-2col">
+                <div>
+                    <label style="display:block; font-size:11px; color:var(--gold); margin-bottom:4px;">Reg Start</label>
+                    <input type="datetime-local" id="reg-start-input">
+                </div>
+                <div>
+                    <label style="display:block; font-size:11px; color:var(--gold); margin-bottom:4px;">Reg End</label>
+                    <input type="datetime-local" id="reg-end-input">
+                </div>
+            </div>
+            <div class="flex-row">
+                <button type="button" id="save-reg-window-btn" class="btn btn-primary">Save Window</button>
+                <button type="button" id="clear-reg-window-btn" class="btn btn-secondary">Clear Window</button>
+            </div>
+        </div>
+
+        <!-- Members & Pairs Tabs -->
+        <div class="admin-section-box">
+            <div class="tabs-bar">
+                <button type="button" class="tab-btn active" id="tab-members-btn">👥 Registered Members</button>
+                <button type="button" class="tab-btn" id="tab-pairs-btn">🎁 Secret Match Pairs</button>
+            </div>
+
+            <div style="margin-bottom: 8px;">
+                <input type="text" id="admin-search-input" placeholder="🔎 Search by name or email...">
+            </div>
+
+            <div class="admin-list" id="admin-member-list"></div>
+
+            <div class="flex-row">
+                <button type="button" id="export-csv-btn" class="btn btn-export">📥 Export CSV</button>
+                <button type="button" id="reset-matches-btn" class="btn btn-primary" style="background: #9b001c;">🔄 Reset All Matches</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-banner" id="toast-banner">Saved!</div>
+
+    <!-- Edit Member Modal -->
+    <div class="modal-backdrop" id="edit-user-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>✏️ Edit Registered Member</h2>
+                <button class="modal-close-x" id="close-edit-user-btn">✕</button>
+            </div>
+            <input type="hidden" id="edit-user-id">
+            <div style="margin-bottom: 12px;">
+                <label style="display:block; font-size:11.5px; color:var(--gold); margin-bottom:4px;">👤 Member Name</label>
+                <input type="text" id="edit-user-name">
+            </div>
+            <div style="margin-bottom: 12px;">
+                <label style="display:block; font-size:11.5px; color:var(--gold); margin-bottom:4px;">✉️ Email</label>
+                <input type="email" id="edit-user-email">
+            </div>
+            <div style="margin-bottom: 14px;">
+                <label style="display:block; font-size:11.5px; color:var(--gold); margin-bottom:4px;">🎁 Santa Wish / Gift Hint</label>
+                <textarea id="edit-user-wish" style="min-height: 70px;"></textarea>
+            </div>
+            <div class="flex-row">
+                <button type="button" id="save-edit-user-btn" class="btn btn-primary">Save Changes</button>
+                <button type="button" id="cancel-edit-user-btn" class="btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+        import {
+            getFirestore,
+            collection,
+            deleteDoc,
+            doc,
+            setDoc,
+            updateDoc,
+            onSnapshot,
+            query,
+            orderBy,
+            getDocs,
+            writeBatch
+        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+        const ADMIN_PIN = "8591";
+        const APPS_SCRIPT_MAIL_URL = "https://script.google.com/macros/s/AKfycbwpu5oJG3LRzhRgvjcUNq1_C3gq-JLDq8q7vG-c7L-qVvPp-fiKDnqZhXhIt5EwJG3dPg/exec";
+
+        if (sessionStorage.getItem("santa_admin_auth") !== "true") {
+            const pin = prompt("Enter Admin PIN:");
+            if (pin === ADMIN_PIN) {
+                sessionStorage.setItem("santa_admin_auth", "true");
+            } else {
+                alert("Access denied!");
+                window.location.href = "./index.html";
+            }
+        }
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAtSdOKaV6s-5ukKBt3DeQOcAsLAfpXUFA",
+            authDomain: "fir-santa-54e5c.firebaseapp.com",
+            projectId: "fir-santa-54e5c",
+            storageBucket: "fir-santa-54e5c.firebasestorage.app",
+            messagingSenderId: "274315972578",
+            appId: "1:274315972578:web:5e8b4fc62cc011bfe1f3bb"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        const registrationsCol = collection(db, "registrations");
+        const selectedCol = collection(db, "selected");
+        const eventSettingsDocRef = doc(db, "event_settings", "event_config");
+
+        let registeredUsers = [];
+        let selectedRecords = [];
+        let activeTab = "members";
+        let localOverrideUntil = 0;
+        let eventConfig = {
+            headerLabel: "Central Warehouse",
+            eventDate: "",
+            eventStatus: "registration",
+            regStart: "",
+            regEnd: ""
+        };
+
+        const toastBanner = document.getElementById("toast-banner");
+        function showToast(msg) {
+            toastBanner.textContent = msg;
+            toastBanner.classList.add("show");
+            clearTimeout(showToast._t);
+            showToast._t = setTimeout(() => toastBanner.classList.remove("show"), 2600);
+        }
+
+        function triggerSantaEmail(payload) {
+            if (!APPS_SCRIPT_MAIL_URL || !payload || !payload.to) return;
+            fetch(APPS_SCRIPT_MAIL_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({
+                    ...payload,
+                    appUrl: window.location.origin + "/index.html"
+                })
+            }).catch(() => {});
+        }
+
+        // DOM
+        const adminLiveHeaderPreview = document.getElementById("admin-live-header-preview");
+        const adminHeaderLabelInput = document.getElementById("admin-header-label-input");
+        const saveHeaderLabelBtn = document.getElementById("save-header-label-btn");
+        const adminEventDateInput = document.getElementById("admin-event-date");
+        const saveDateBtn = document.getElementById("save-date-btn");
+        const adminEventStateLabel = document.getElementById("admin-event-state-label");
+        const startEventBtn = document.getElementById("start-event-btn");
+        const pauseEventBtn = document.getElementById("pause-event-btn");
+        const closeEventBtn = document.getElementById("close-event-btn");
+        const clearEventBtn = document.getElementById("clear-event-btn");
+        const regStartInput = document.getElementById("reg-start-input");
+        const regEndInput = document.getElementById("reg-end-input");
+        const saveRegWindowBtn = document.getElementById("save-reg-window-btn");
+        const clearRegWindowBtn = document.getElementById("clear-reg-window-btn");
+        const tabMembersBtn = document.getElementById("tab-members-btn");
+        const tabPairsBtn = document.getElementById("tab-pairs-btn");
+        const adminSearchInput = document.getElementById("admin-search-input");
+        const adminMemberList = document.getElementById("admin-member-list");
+        const exportCsvBtn = document.getElementById("export-csv-btn");
+        const resetMatchesBtn = document.getElementById("reset-matches-btn");
+
+        const statRegCount = document.getElementById("stat-reg-count");
+        const statMatchedCount = document.getElementById("stat-matched-count");
+        const statPendingCount = document.getElementById("stat-pending-count");
+        const adminProgressLabel = document.getElementById("admin-progress-label");
+        const adminProgressPct = document.getElementById("admin-progress-pct");
+        const adminProgressFill = document.getElementById("admin-progress-fill");
+
+        // Edit Modal
+        const editUserModal = document.getElementById("edit-user-modal");
+        const editUserIdInput = document.getElementById("edit-user-id");
+        const editUserNameInput = document.getElementById("edit-user-name");
+        const editUserEmailInput = document.getElementById("edit-user-email");
+        const editUserWishInput = document.getElementById("edit-user-wish");
+        const saveEditUserBtn = document.getElementById("save-edit-user-btn");
+        const cancelEditUserBtn = document.getElementById("cancel-edit-user-btn");
+        const closeEditUserBtn = document.getElementById("close-edit-user-btn");
+
+        function renderEventUI() {
+            const label = (eventConfig.headerLabel || "Central Warehouse").trim() || "Central Warehouse";
+            adminLiveHeaderPreview.textContent = `Active Banner: 🏥 ${label}`;
+            if (document.activeElement !== adminHeaderLabelInput) {
+                adminHeaderLabelInput.value = label;
+            }
+            if (document.activeElement !== adminEventDateInput) {
+                adminEventDateInput.value = eventConfig.eventDate || "";
+            }
+            if (document.activeElement !== regStartInput) {
+                regStartInput.value = eventConfig.regStart || "";
+            }
+            if (document.activeElement !== regEndInput) {
+                regEndInput.value = eventConfig.regEnd || "";
+            }
+
+            if (eventConfig.eventStatus === "started") {
+                adminEventStateLabel.textContent = "🟢 Event Started (Live)";
+                adminEventStateLabel.className = "event-status-text started";
+            } else if (eventConfig.eventStatus === "closed") {
+                adminEventStateLabel.textContent = "🔴 Event Closed";
+                adminEventStateLabel.className = "event-status-text closed";
+            } else {
+                adminEventStateLabel.textContent = "⏸ Registration Phase (Not Started)";
+                adminEventStateLabel.className = "event-status-text not-started";
+            }
+        }
+
+        function updateStatsAndProgress() {
+            const total = registeredUsers.length;
+            const matched = selectedRecords.length;
+            const pending = Math.max(0, total - matched);
+            const pct = total > 0 ? Math.min(100, Math.round((matched / total) * 100)) : 0;
+
+            statRegCount.textContent = String(total);
+            statMatchedCount.textContent = String(matched);
+            statPendingCount.textContent = String(pending);
+            adminProgressLabel.textContent = `Registered: ${total} | Matched: ${matched}`;
+            adminProgressPct.textContent = `${pct}%`;
+            adminProgressFill.style.width = `${pct}%`;
+        }
+
+        // Firestore Listeners
+        onSnapshot(eventSettingsDocRef, (docSnap) => {
+            if (Date.now() < localOverrideUntil) return;
+            if (docSnap.exists()) {
+                const d = docSnap.data();
+                let status = d.eventStatus;
+                if (!status) {
+                    status = d.eventStarted ? "started" : "registration";
+                }
+                eventConfig = {
+                    headerLabel: d.headerLabel || "Central Warehouse",
+                    eventDate: d.eventDate || "",
+                    eventStatus: status,
+                    regStart: d.regStart || "",
+                    regEnd: d.regEnd || ""
+                };
+            }
+            renderEventUI();
+        });
+
+        onSnapshot(query(registrationsCol, orderBy("name")), (snapshot) => {
+            registeredUsers = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+            updateStatsAndProgress();
+            renderList();
+        });
+
+        onSnapshot(selectedCol, (snapshot) => {
+            selectedRecords = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+            updateStatsAndProgress();
+            renderList();
+        });
+
+        // Preset Chips
+        document.querySelectorAll(".preset-chip").forEach(chip => {
+            chip.addEventListener("click", () => {
+                adminHeaderLabelInput.value = chip.dataset.preset || "Central Warehouse";
+            });
+        });
+
+        saveHeaderLabelBtn.addEventListener("click", async () => {
+            const val = adminHeaderLabelInput.value.trim() || "Central Warehouse";
+            eventConfig.headerLabel = val;
+            localOverrideUntil = Date.now() + 2500;
+            renderEventUI();
+            try {
+                await setDoc(eventSettingsDocRef, { headerLabel: val }, { merge: true });
+                showToast(`✅ Top label updated: ${val}`);
+            } catch (err) {
+                alert("Error saving label: " + err.message);
+            }
+        });
+
+        saveDateBtn.addEventListener("click", async () => {
+            eventConfig.eventDate = adminEventDateInput.value || "";
+            localOverrideUntil = Date.now() + 2500;
+            renderEventUI();
+            try {
+                await setDoc(eventSettingsDocRef, { eventDate: eventConfig.eventDate }, { merge: true });
+                showToast("✅ Event date saved!");
+            } catch (err) {
+                alert("Error saving date: " + err.message);
+            }
+        });
+
+        startEventBtn.addEventListener("click", async () => {
+            if (registeredUsers.length < 2) {
+                alert("Need at least 2 registered users before starting the event!");
+                return;
+            }
+            if (!confirm("Start the Secret Santa event now? Registered members will be able to draw their matches.")) return;
+
+            eventConfig.eventStatus = "started";
+            localOverrideUntil = Date.now() + 3000;
+            renderEventUI();
+            showToast("🎄 Secret Santa Event Started!");
+
+            for (const member of registeredUsers) {
+                if (member.email) {
+                    triggerSantaEmail({
+                        type: "event_started",
+                        to: member.email,
+                        name: member.name || "Member",
+                        eventDate: eventConfig.eventDate || "To be announced"
+                    });
+                }
+            }
+
+            try {
+                await setDoc(eventSettingsDocRef, { eventStatus: "started", eventStarted: true }, { merge: true });
+            } catch (err) {
+                alert("Firestore warning on Start: " + err.message);
+            }
+        });
+
+        pauseEventBtn.addEventListener("click", async () => {
+            if (!confirm("Pause the event and return to Registration phase?")) return;
+            eventConfig.eventStatus = "registration";
+            localOverrideUntil = Date.now() + 3000;
+            renderEventUI();
+            showToast("⏸ Event paused (Registration phase)");
+            setDoc(eventSettingsDocRef, { eventStatus: "registration", eventStarted: false }, { merge: true }).catch(() => {});
+        });
+
+        closeEventBtn.addEventListener("click", async () => {
+            if (!confirm("Close this Secret Santa event completely?")) return;
+            eventConfig.eventStatus = "closed";
+            localOverrideUntil = Date.now() + 3000;
+            renderEventUI();
+            showToast("🔒 Event closed");
+            setDoc(eventSettingsDocRef, { eventStatus: "closed", eventStarted: false }, { merge: true }).catch(() => {});
+        });
+
+        clearEventBtn.addEventListener("click", async () => {
+            if (!confirm("Clear event back to initial Registration state?")) return;
+            regStartInput.value = "";
+            regEndInput.value = "";
+            eventConfig.eventStatus = "registration";
+            eventConfig.regStart = "";
+            eventConfig.regEnd = "";
+            localOverrideUntil = Date.now() + 3000;
+            renderEventUI();
+            showToast("🧹 Event cleared to initial state");
+            setDoc(eventSettingsDocRef, {
+                eventStatus: "registration",
+                eventStarted: false,
+                regStart: "",
+                regEnd: ""
+            }, { merge: true }).catch(() => {});
+        });
+
+        saveRegWindowBtn.addEventListener("click", async () => {
+            eventConfig.regStart = regStartInput.value || "";
+            eventConfig.regEnd = regEndInput.value || "";
+            localOverrideUntil = Date.now() + 2500;
+            renderEventUI();
+            showToast("✅ Registration window saved!");
+            setDoc(eventSettingsDocRef, {
+                regStart: eventConfig.regStart,
+                regEnd: eventConfig.regEnd
+            }, { merge: true }).catch(() => {});
+        });
+
+        clearRegWindowBtn.addEventListener("click", async () => {
+            regStartInput.value = "";
+            regEndInput.value = "";
+            eventConfig.regStart = "";
+            eventConfig.regEnd = "";
+            localOverrideUntil = Date.now() + 2500;
+            renderEventUI();
+            showToast("🧹 Registration window cleared");
+            setDoc(eventSettingsDocRef, { regStart: "", regEnd: "" }, { merge: true }).catch(() => {});
+        });
+
+        tabMembersBtn.addEventListener("click", () => {
+            activeTab = "members";
+            tabMembersBtn.classList.add("active");
+            tabPairsBtn.classList.remove("active");
+            renderList();
+        });
+
+        tabPairsBtn.addEventListener("click", () => {
+            activeTab = "pairs";
+            tabPairsBtn.classList.add("active");
+            tabMembersBtn.classList.remove("active");
+            renderList();
+        });
+
+        adminSearchInput.addEventListener("input", renderList);
+
+        function renderList() {
+            const q = adminSearchInput.value.trim().toLowerCase();
+            adminMemberList.innerHTML = "";
+
+            if (activeTab === "pairs") {
+                if (selectedRecords.length === 0) {
+                    adminMemberList.innerHTML = '<p style="text-align:center; color:#888; font-size:12px; padding:14px;">No matches drawn yet.</p>';
+                    return;
+                }
+                const filteredPairs = q
+                    ? selectedRecords.filter(p =>
+                        (p.giverName || "").toLowerCase().includes(q) ||
+                        (p.receiverName || "").toLowerCase().includes(q)
+                    )
+                    : selectedRecords;
+
+                if (filteredPairs.length === 0) {
+                    adminMemberList.innerHTML = '<p style="text-align:center; color:#888; font-size:12px; padding:14px;">No matching pairs.</p>';
+                    return;
+                }
+
+                filteredPairs.forEach(pair => {
+                    const div = document.createElement("div");
+                    div.className = "admin-list-item";
+                    div.innerHTML = `
+                        <div class="admin-user-meta">
+                            <div class="admin-user-name-row">
+                                <span>🎅 ${pair.giverName || "Giver"}</span>
+                                <span style="color:var(--gold);">➔</span>
+                                <span>🎁 ${pair.receiverName || "Receiver"}</span>
+                            </div>
+                            <span class="admin-user-sub">✉️ ${pair.giverEmail || ""}</span>
+                        </div>
+                        <button class="unlock-btn" onclick="unlockUserMatch('${pair.giverId}')" title="Reset this pair">🔄 Reset</button>
+                    `;
+                    adminMemberList.appendChild(div);
+                });
+                return;
+            }
+
+            if (registeredUsers.length === 0) {
+                adminMemberList.innerHTML = '<p style="text-align:center; color:#888; font-size:12px; padding:14px;">No registered users yet.</p>';
+                return;
+            }
+
+            const filtered = q
+                ? registeredUsers.filter(u =>
+                    (u.name || "").toLowerCase().includes(q) ||
+                    (u.email || "").toLowerCase().includes(q)
+                )
+                : registeredUsers;
+
+            if (filtered.length === 0) {
+                adminMemberList.innerHTML = '<p style="text-align:center; color:#888; font-size:12px; padding:14px;">No matching users.</p>';
+                return;
+            }
+
+            filtered.forEach(u => {
+                const hasMatched = selectedRecords.some(s => s.giverId === u.id);
+                const encodedName = encodeURIComponent(u.name || "Member");
+                const div = document.createElement("div");
+                div.className = "admin-list-item";
+                div.innerHTML = `
+                    <div class="admin-user-meta">
+                        <div class="admin-user-name-row">
+                            <span>${u.name || "Unnamed"}</span>
+                            <span class="badge ${hasMatched ? "" : "pending"}">${hasMatched ? "Matched" : "Registered"}</span>
+                        </div>
+                        <span class="admin-user-sub">✉️ ${u.email || "No email"}</span>
+                        ${u.wish ? `<span class="admin-user-wish">🎁 Wish: ${u.wish}</span>` : ""}
+                    </div>
+                    <div class="admin-row-actions">
+                        <button class="edit-btn" onclick="openEditMemberModal('${u.id}')" title="Edit member">✏️</button>
+                        ${hasMatched ? `<button class="unlock-btn" onclick="unlockUserMatch('${u.id}')" title="Reset match">🔄</button>` : ""}
+                        <button class="delete-btn" onclick="removeRegisteredUser('${u.id}', '${encodedName}')" title="Remove user">✕</button>
+                    </div>
+                `;
+                adminMemberList.appendChild(div);
+            });
+        }
+
+        function closeEditModal() {
+            editUserModal.classList.remove("open");
+        }
+        cancelEditUserBtn.addEventListener("click", closeEditModal);
+        closeEditUserBtn.addEventListener("click", closeEditModal);
+        editUserModal.addEventListener("click", (e) => { if (e.target === editUserModal) closeEditModal(); });
+
+        window.openEditMemberModal = (userId) => {
+            const user = registeredUsers.find(u => u.id === userId);
+            if (!user) return;
+            editUserIdInput.value = user.id;
+            editUserNameInput.value = user.name || "";
+            editUserEmailInput.value = user.email || "";
+            editUserWishInput.value = user.wish || "";
+            editUserModal.classList.add("open");
+        };
+
+        saveEditUserBtn.addEventListener("click", async () => {
+            const userId = editUserIdInput.value;
+            const newName = editUserNameInput.value.trim();
+            const newEmail = editUserEmailInput.value.trim();
+            const newWish = editUserWishInput.value.trim();
+            if (!newName) {
+                alert("Name cannot be empty!");
+                return;
+            }
+            try {
+                await updateDoc(doc(db, "registrations", userId), {
+                    name: newName,
+                    email: newEmail,
+                    wish: newWish
+                });
+                editUserModal.classList.remove("open");
+                showToast("✅ Member updated!");
+            } catch (err) {
+                alert("Error updating member: " + err.message);
+            }
+        });
+
+        async function clearSelectedCollection() {
+            const snap = await getDocs(selectedCol);
+            if (!snap.empty) {
+                const batch = writeBatch(db);
+                snap.docs.forEach(d => batch.delete(d.ref));
+                await batch.commit();
+            }
+        }
+
+        window.removeRegisteredUser = async (userId, encodedName) => {
+            const userName = decodeURIComponent(encodedName);
+            if (!confirm(`Remove "${userName}"? Drawn matches will also be reset.`)) return;
+            try {
+                await clearSelectedCollection();
+                await deleteDoc(doc(db, "registrations", userId));
+                showToast("🗑️ Member removed");
+            } catch (err) {
+                alert("Error removing member: " + err.message);
+            }
+        };
+
+        window.unlockUserMatch = async (userId) => {
+            try {
+                const snap = await getDocs(selectedCol);
+                const batch = writeBatch(db);
+                snap.docs.forEach(docSnap => {
+                    if (docSnap.data().giverId === userId) batch.delete(docSnap.ref);
+                });
+                await batch.commit();
+                showToast("🔄 Match reset for user");
+            } catch (err) {
+                alert("Error resetting match: " + err.message);
+            }
+        };
+
+        resetMatchesBtn.addEventListener("click", async () => {
+            if (!confirm("Reset all drawn matches?")) return;
+            try {
+                await clearSelectedCollection();
+                showToast("🔄 All matches reset!");
+            } catch (err) {
+                alert("Error resetting matches: " + err.message);
+            }
+        });
+
+        exportCsvBtn.addEventListener("click", () => {
+            const rows = [["Name", "Email", "Wish", "Matched With"]];
+            registeredUsers.forEach(u => {
+                const matchObj = selectedRecords.find(s => s.giverId === u.id);
+                rows.push([
+                    u.name || "",
+                    u.email || "",
+                    u.wish || "",
+                    matchObj ? matchObj.receiverName : "Not Matched"
+                ]);
+            });
+            const csvContent = rows
+                .map(r => r.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(","))
+                .join("\n");
+            const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `secret-santa-${(eventConfig.headerLabel || "warehouse").toLowerCase().replace(/\s+/g, "-")}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast("📥 CSV exported!");
+        });
+    </script>
+</body>
+</html>
