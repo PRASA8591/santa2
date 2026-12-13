@@ -285,7 +285,7 @@
             border-radius: 28px;
             padding: 30px 24px;
             width: 100%;
-            max-width: 490px;
+            max-width: 495px;
             text-align: center;
             box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), inset 0 0 20px rgba(255, 209, 102, 0.08);
             z-index: 10;
@@ -845,9 +845,7 @@
 
         .event-control-banner {
             display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
+            flex-direction: column;
             gap: 8px;
             background: rgba(255, 255, 255, 0.06);
             border: 1px solid rgba(255, 255, 255, 0.14);
@@ -865,13 +863,19 @@
         .event-status-text.not-started { color: #fcd34d; }
         .event-status-text.closed { color: #ff758f; }
 
+        .event-action-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+        }
+
         .btn-start-event {
             background: linear-gradient(45deg, #2b9348, #52b788);
             color: #fff;
             border: none;
-            border-radius: 10px;
-            padding: 8px 12px;
-            font-size: 11.5px;
+            border-radius: 9px;
+            padding: 8px 6px;
+            font-size: 11px;
             font-weight: 700;
             cursor: pointer;
         }
@@ -880,9 +884,9 @@
             background: rgba(217, 119, 6, 0.32);
             border: 1px solid rgba(253, 230, 138, 0.6);
             color: #fef08a;
-            border-radius: 10px;
-            padding: 8px 11px;
-            font-size: 11.5px;
+            border-radius: 9px;
+            padding: 8px 6px;
+            font-size: 11px;
             font-weight: 600;
             cursor: pointer;
         }
@@ -891,9 +895,20 @@
             background: rgba(217, 4, 41, 0.34);
             border: 1px solid rgba(255, 77, 109, 0.65);
             color: #ffccd5;
-            border-radius: 10px;
-            padding: 8px 11px;
-            font-size: 11.5px;
+            border-radius: 9px;
+            padding: 8px 6px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-clear-event {
+            background: rgba(59, 130, 246, 0.28);
+            border: 1px solid rgba(147, 197, 253, 0.6);
+            color: #dbeafe;
+            border-radius: 9px;
+            padding: 8px 6px;
+            font-size: 11px;
             font-weight: 600;
             cursor: pointer;
         }
@@ -1110,6 +1125,7 @@
             .dept-logo-img { max-height: 46px; max-width: 165px; }
             .dept-warehouse-label { font-size: 11.5px; letter-spacing: 1.2px; padding: 4px 13px; }
             .flex-2col { grid-template-columns: 1fr; }
+            .event-action-grid { grid-template-columns: 1fr 1fr; }
         }
     </style>
 </head>
@@ -1296,8 +1312,8 @@
             </div>
 
             <div class="admin-section-box">
-                <span class="admin-label">🚀 Event Lifecycle Control (Start / Pause / Close)</span>
-                <p class="admin-hint">Review registered members first, then Start, Pause (back to Registration), or Close the event.</p>
+                <span class="admin-label">🚀 Event Control (Start / Pause / Close / Clear)</span>
+                <p class="admin-hint">Start to open match drawing, Pause to return to Registration, Close to end, or Clear to reset back to initial state.</p>
 
                 <div class="flex-row" style="margin-bottom: 8px;">
                     <input type="date" id="admin-event-date" style="padding: 9px 12px;">
@@ -1307,12 +1323,13 @@
                 <div class="event-control-banner">
                     <div>
                         <div style="font-size: 10.5px; color: #cbd5e1;">Current Event State:</div>
-                        <div id="admin-event-state-label" class="event-status-text not-started">⏸ Not Started Yet</div>
+                        <div id="admin-event-state-label" class="event-status-text not-started">⏸ Registration Phase</div>
                     </div>
-                    <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                    <div class="event-action-grid">
                         <button type="button" id="start-event-btn" class="btn-start-event">▶ Start</button>
                         <button type="button" id="pause-event-btn" class="btn-pause-event">⏸ Pause</button>
                         <button type="button" id="close-event-btn" class="btn-close-event">⏹ Close</button>
+                        <button type="button" id="clear-event-btn" class="btn-clear-event">🧹 Clear</button>
                     </div>
                 </div>
             </div>
@@ -1460,7 +1477,6 @@
         googleProvider.setCustomParameters({ prompt: "select_account" });
         const db = getFirestore(app);
 
-        // Isolate authentication state per browser tab
         setPersistence(auth, browserSessionPersistence).catch(() => {});
 
         const registrationsCol = collection(db, "registrations");
@@ -1473,21 +1489,20 @@
             deptLogoBox.style.display = "none";
         });
 
-        async function sendSantaEmail(payload) {
-            if (!APPS_SCRIPT_MAIL_URL) return;
-            try {
-                await fetch(APPS_SCRIPT_MAIL_URL, {
-                    method: "POST",
-                    mode: "no-cors",
-                    headers: { "Content-Type": "text/plain;charset=utf-8" },
-                    body: JSON.stringify({
-                        ...payload,
-                        appUrl: window.location.origin + window.location.pathname
-                    })
-                });
-            } catch (err) {
-                console.warn("Mail trigger warning:", err);
-            }
+        // Non-blocking background mail trigger (never blocks registration or triggers user script prompts)
+        function triggerSantaEmail(payload) {
+            if (!APPS_SCRIPT_MAIL_URL || !payload || !payload.to) return;
+            fetch(APPS_SCRIPT_MAIL_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({
+                    ...payload,
+                    appUrl: window.location.origin + window.location.pathname
+                })
+            }).catch((err) => {
+                console.warn("Mail request warning:", err);
+            });
         }
 
         // Audio & SFX
@@ -1667,6 +1682,7 @@
         const startEventBtn = document.getElementById("start-event-btn");
         const pauseEventBtn = document.getElementById("pause-event-btn");
         const closeEventBtn = document.getElementById("close-event-btn");
+        const clearEventBtn = document.getElementById("clear-event-btn");
         const regStartInput = document.getElementById("reg-start-input");
         const regEndInput = document.getElementById("reg-end-input");
         const saveRegWindowBtn = document.getElementById("save-reg-window-btn");
@@ -1740,13 +1756,12 @@
                 adminEventStateLabel.className = "event-status-text closed";
             } else {
                 phaseBadge.textContent = "📝 Registration Phase";
-                adminEventStateLabel.textContent = "⏸ Not Started / Paused";
+                adminEventStateLabel.textContent = "⏸ Registration Phase (Not Started)";
                 adminEventStateLabel.className = "event-status-text not-started";
             }
 
             const now = Date.now();
 
-            // 10-minute session countdown
             if (currentGoogleUser && sessionExpiresAt) {
                 const remSession = sessionExpiresAt - now;
                 if (remSession <= 0) {
@@ -1822,12 +1837,13 @@
                 ...docSnap.data()
             }));
             dbStatus.innerHTML = `🟢 Connected (${registeredUsers.length} registered)`;
+            dbStatus.style.color = "#74c69d";
             updateAdminProgress();
             renderAdminList();
             refreshUserFlowState();
         }, (error) => {
             console.error("Firestore Registrations Error:", error);
-            dbStatus.innerHTML = `🟡 Limited Read Access — Sign in with Google`;
+            dbStatus.innerHTML = `🟡 Sign in with Google to view full list`;
             dbStatus.style.color = "#ffd166";
         });
 
@@ -1894,6 +1910,7 @@
                 sessionStorage.setItem(TAB_SESSION_KEY, String(exp));
                 sessionExpiresAt = exp;
                 currentGoogleUser = cred.user;
+                refreshUserFlowState();
             } catch (err) {
                 if (err.code !== "auth/popup-closed-by-user") {
                     setAlert("error-msg", "❌ Google sign-in failed: " + err.message);
@@ -2009,7 +2026,10 @@
         }
 
         saveRegistrationBtn.addEventListener("click", async () => {
-            if (!currentGoogleUser) return;
+            if (!currentGoogleUser) {
+                setAlert("warn-msg", "Please sign in with Google first.");
+                return;
+            }
             if (eventConfig.eventStatus !== "registration") {
                 refreshUserFlowState();
                 return;
@@ -2030,17 +2050,32 @@
 
             playClickSfx();
             saveRegistrationBtn.disabled = true;
-            try {
-                await setDoc(doc(db, "registrations", currentGoogleUser.uid), {
-                    uid: currentGoogleUser.uid,
-                    name: nameVal,
-                    email: currentGoogleUser.email || "",
-                    wish: wishVal,
-                    photoURL: currentGoogleUser.photoURL || "",
-                    registeredAt: new Date().toISOString()
-                });
+            saveRegistrationBtn.textContent = "Registering...";
 
-                await sendSantaEmail({
+            const newRegRecord = {
+                id: currentGoogleUser.uid,
+                uid: currentGoogleUser.uid,
+                name: nameVal,
+                email: currentGoogleUser.email || "",
+                wish: wishVal,
+                photoURL: currentGoogleUser.photoURL || "",
+                registeredAt: new Date().toISOString()
+            };
+
+            try {
+                await setDoc(doc(db, "registrations", currentGoogleUser.uid), newRegRecord);
+
+                // Immediately reflect in local state so UI never gets stuck
+                const idx = registeredUsers.findIndex(u => u.id === newRegRecord.id);
+                if (idx >= 0) registeredUsers[idx] = newRegRecord;
+                else registeredUsers.push(newRegRecord);
+
+                updateAdminProgress();
+                renderAdminList();
+                refreshUserFlowState();
+
+                // Fire-and-forget email notification
+                triggerSantaEmail({
                     type: "registration",
                     to: currentGoogleUser.email || "",
                     name: nameVal,
@@ -2050,9 +2085,12 @@
 
                 setAlert("success-msg", `🎉 Congratulations ${nameVal}! You are successfully registered for Secret Santa.`);
             } catch (err) {
-                alert("Registration failed: " + err.message);
+                console.error("Registration error:", err);
+                setAlert("error-msg", "❌ Registration failed: " + err.message);
             }
+
             saveRegistrationBtn.disabled = false;
+            saveRegistrationBtn.textContent = "Register for Secret Santa ✨";
         });
 
         function openMatchResultScreen(matchObj, instantSkipScratch = false) {
@@ -2224,14 +2262,17 @@
 
             const chosen = pool[Math.floor(Math.random() * pool.length)];
 
-            await addDoc(selectedCol, {
+            const newMatchDoc = {
                 giverId: giverReg.id,
                 giverName: giverReg.name,
                 giverEmail: giverReg.email || "",
                 receiverId: chosen.id,
                 receiverName: chosen.name,
                 selectedAt: new Date().toISOString()
-            });
+            };
+
+            const addedRef = await addDoc(selectedCol, newMatchDoc);
+            selectedRecords.push({ id: addedRef.id, ...newMatchDoc });
 
             return {
                 receiverId: chosen.id,
@@ -2279,14 +2320,14 @@
                 loadingText.textContent = messages[msgIndex];
             }, 700);
 
-            setTimeout(async () => {
+            setTimeout(() => {
                 clearInterval(textInterval);
 
                 const receiverReg = registeredUsers.find(u => u.id === matchObj.receiverId || u.name === matchObj.receiverName);
                 const wishText = receiverReg && receiverReg.wish ? String(receiverReg.wish).trim() : "";
 
                 if (giverReg.email) {
-                    await sendSantaEmail({
+                    triggerSantaEmail({
                         type: "match_revealed",
                         to: giverReg.email,
                         name: giverReg.name,
@@ -2300,7 +2341,6 @@
             }, 2600);
         });
 
-        // Ensure Google user is signed in before Firestore write operations
         async function ensureAuthenticatedForAdminWrite() {
             if (auth.currentUser) {
                 currentGoogleUser = auth.currentUser;
@@ -2371,9 +2411,13 @@
                     eventStarted: true
                 }, { merge: true });
 
+                eventConfig.eventStatus = "started";
+                updateScheduleUI();
+                refreshUserFlowState();
+
                 for (const member of registeredUsers) {
                     if (member.email) {
-                        await sendSantaEmail({
+                        triggerSantaEmail({
                             type: "event_started",
                             to: member.email,
                             name: member.name || "Member",
@@ -2398,6 +2442,9 @@
                     eventStatus: "registration",
                     eventStarted: false
                 }, { merge: true });
+                eventConfig.eventStatus = "registration";
+                updateScheduleUI();
+                refreshUserFlowState();
                 alert("⏸ Event paused (back to Registration phase).");
             } catch (err) {
                 alert("Error pausing event: " + err.message);
@@ -2413,9 +2460,36 @@
                     eventStatus: "closed",
                     eventStarted: false
                 }, { merge: true });
+                eventConfig.eventStatus = "closed";
+                updateScheduleUI();
+                refreshUserFlowState();
                 alert("🔒 Event closed.");
             } catch (err) {
                 alert("Error closing event: " + err.message);
+            }
+        });
+
+        clearEventBtn.addEventListener("click", async () => {
+            playClickSfx();
+            if (!(await ensureAuthenticatedForAdminWrite())) return;
+            if (!confirm("Clear event back to initial Registration state? (Does not delete registered users unless you reset matches.)")) return;
+            try {
+                await setDoc(eventSettingsDocRef, {
+                    eventStatus: "registration",
+                    eventStarted: false,
+                    regStart: "",
+                    regEnd: ""
+                }, { merge: true });
+                regStartInput.value = "";
+                regEndInput.value = "";
+                eventConfig.eventStatus = "registration";
+                eventConfig.regStart = "";
+                eventConfig.regEnd = "";
+                updateScheduleUI();
+                refreshUserFlowState();
+                alert("🧹 Event cleared back to initial Registration state!");
+            } catch (err) {
+                alert("Error clearing event: " + err.message);
             }
         });
 
@@ -2448,10 +2522,14 @@
 
         async function clearSelectedCollection() {
             const snap = await getDocs(selectedCol);
-            if (snap.empty) return;
-            const batch = writeBatch(db);
-            snap.docs.forEach(d => batch.delete(d.ref));
-            await batch.commit();
+            if (!snap.empty) {
+                const batch = writeBatch(db);
+                snap.docs.forEach(d => batch.delete(d.ref));
+                await batch.commit();
+            }
+            selectedRecords = [];
+            updateAdminProgress();
+            renderAdminList();
         }
 
         window.openEditMemberModal = (userId) => {
@@ -2485,6 +2563,12 @@
                     email: newEmail,
                     wish: newWish
                 });
+                const idx = registeredUsers.findIndex(u => u.id === userId);
+                if (idx >= 0) {
+                    registeredUsers[idx] = { ...registeredUsers[idx], name: newName, email: newEmail, wish: newWish };
+                }
+                renderAdminList();
+                refreshUserFlowState();
                 editUserModal.classList.remove("open");
                 alert("Member details updated!");
             } catch (err) {
@@ -2500,6 +2584,7 @@
             if (!confirm(`Remove "${userName}" from the registered list? Match selections will also be reset.`)) return;
             try {
                 await deleteDoc(doc(db, "registrations", userId));
+                registeredUsers = registeredUsers.filter(u => u.id !== userId);
                 await clearSelectedCollection();
             } catch (err) {
                 alert("Error removing user: " + err.message);
@@ -2516,6 +2601,10 @@
                     if (docSnap.data().giverId === userId) batch.delete(docSnap.ref);
                 });
                 await batch.commit();
+                selectedRecords = selectedRecords.filter(s => s.giverId !== userId);
+                updateAdminProgress();
+                renderAdminList();
+                refreshUserFlowState();
                 alert("User match reset! They can draw again.");
             } catch (err) {
                 alert("Error resetting user match: " + err.message);
