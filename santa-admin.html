@@ -52,7 +52,7 @@
             gap: 10px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.12);
             padding-bottom: 14px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
 
         .top-header h1 {
@@ -83,6 +83,23 @@
             background: rgba(255, 209, 102, 0.2);
             color: var(--gold);
         }
+
+        .auth-strip {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 14px;
+            padding: 10px 14px;
+            margin-bottom: 14px;
+            font-size: 12px;
+        }
+
+        .auth-status-ok { color: #74c69d; font-weight: 600; }
+        .auth-status-warn { color: #fcd34d; font-weight: 600; }
 
         .stats-grid {
             display: grid;
@@ -222,7 +239,7 @@
         }
 
         .btn {
-            padding: 10px 14px;
+            padding: 9px 14px;
             border: none;
             border-radius: 12px;
             font-size: 12px;
@@ -325,30 +342,6 @@
             font-size: 12px;
             font-weight: 600;
             cursor: pointer;
-        }
-
-        .tabs-bar {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 10px;
-        }
-
-        .tab-btn {
-            flex: 1;
-            padding: 9px 10px;
-            border-radius: 11px;
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            background: rgba(255, 255, 255, 0.06);
-            color: #e2e8f0;
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .tab-btn.active {
-            background: rgba(255, 209, 102, 0.22);
-            border-color: var(--gold);
-            color: var(--gold);
         }
 
         .admin-list {
@@ -538,6 +531,11 @@
             <a href="./index.html" class="back-link-btn">← Back to User App</a>
         </div>
 
+        <div class="auth-strip">
+            <span id="admin-auth-status" class="auth-status-warn">🔑 Sign in with Google for Firestore write access</span>
+            <button type="button" id="admin-google-auth-btn" class="btn btn-secondary">Sign in with Google</button>
+        </div>
+
         <div class="stats-grid">
             <div class="stat-card">
                 <div class="stat-val" id="stat-reg-count">0</div>
@@ -582,7 +580,7 @@
         <!-- Event Control -->
         <div class="admin-section-box">
             <span class="admin-label">🚀 Event Control (Start / Pause / Close / Clear)</span>
-            <p class="admin-hint">Click <strong>Start</strong> to open match drawing for registered users. State stays right here without jumping back.</p>
+            <p class="admin-hint">Click <strong>Start</strong> to open match drawing for registered users.</p>
 
             <div class="flex-row" style="margin-bottom: 8px;">
                 <input type="date" id="admin-event-date" style="flex: 1; min-width: 160px;">
@@ -623,13 +621,9 @@
             </div>
         </div>
 
-        <!-- Members & Pairs Tabs -->
+        <!-- Registered Members List -->
         <div class="admin-section-box">
-            <div class="tabs-bar">
-                <button type="button" class="tab-btn active" id="tab-members-btn">👥 Registered Members</button>
-                <button type="button" class="tab-btn" id="tab-pairs-btn">🎁 Secret Match Pairs</button>
-            </div>
-
+            <span class="admin-label">👥 Registered Members</span>
             <div style="margin-bottom: 8px;">
                 <input type="text" id="admin-search-input" placeholder="🔎 Search by name or email...">
             </div>
@@ -675,6 +669,13 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
         import {
+            getAuth,
+            GoogleAuthProvider,
+            signInWithPopup,
+            signOut,
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+        import {
             getFirestore,
             collection,
             deleteDoc,
@@ -711,6 +712,9 @@
         };
 
         const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const googleProvider = new GoogleAuthProvider();
+        googleProvider.setCustomParameters({ prompt: "select_account" });
         const db = getFirestore(app);
 
         const registrationsCol = collection(db, "registrations");
@@ -719,7 +723,6 @@
 
         let registeredUsers = [];
         let selectedRecords = [];
-        let activeTab = "members";
         let localOverrideUntil = 0;
         let eventConfig = {
             headerLabel: "Central Warehouse",
@@ -750,7 +753,47 @@
             }).catch(() => {});
         }
 
-        // DOM
+        const adminAuthStatus = document.getElementById("admin-auth-status");
+        const adminGoogleAuthBtn = document.getElementById("admin-google-auth-btn");
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                adminAuthStatus.textContent = `✅ Signed in: ${user.email || user.displayName}`;
+                adminAuthStatus.className = "auth-status-ok";
+                adminGoogleAuthBtn.textContent = "Sign Out";
+            } else {
+                adminAuthStatus.textContent = "🔑 Sign in with Google for Firestore write access";
+                adminAuthStatus.className = "auth-status-warn";
+                adminGoogleAuthBtn.textContent = "Sign in with Google";
+            }
+        });
+
+        adminGoogleAuthBtn.addEventListener("click", async () => {
+            if (auth.currentUser) {
+                await signOut(auth).catch(() => {});
+                return;
+            }
+            try {
+                await signInWithPopup(auth, googleProvider);
+                showToast("✅ Google Admin signed in!");
+            } catch (err) {
+                if (err.code !== "auth/popup-closed-by-user") {
+                    alert("Sign-in error: " + err.message);
+                }
+            }
+        });
+
+        async function ensureGoogleSignedIn() {
+            if (auth.currentUser) return true;
+            try {
+                await signInWithPopup(auth, googleProvider);
+                return Boolean(auth.currentUser);
+            } catch (err) {
+                alert("Please sign in with Google first so Firestore allows saving changes.");
+                return false;
+            }
+        }
+
         const adminLiveHeaderPreview = document.getElementById("admin-live-header-preview");
         const adminHeaderLabelInput = document.getElementById("admin-header-label-input");
         const saveHeaderLabelBtn = document.getElementById("save-header-label-btn");
@@ -765,8 +808,6 @@
         const regEndInput = document.getElementById("reg-end-input");
         const saveRegWindowBtn = document.getElementById("save-reg-window-btn");
         const clearRegWindowBtn = document.getElementById("clear-reg-window-btn");
-        const tabMembersBtn = document.getElementById("tab-members-btn");
-        const tabPairsBtn = document.getElementById("tab-pairs-btn");
         const adminSearchInput = document.getElementById("admin-search-input");
         const adminMemberList = document.getElementById("admin-member-list");
         const exportCsvBtn = document.getElementById("export-csv-btn");
@@ -779,7 +820,6 @@
         const adminProgressPct = document.getElementById("admin-progress-pct");
         const adminProgressFill = document.getElementById("admin-progress-fill");
 
-        // Edit Modal
         const editUserModal = document.getElementById("edit-user-modal");
         const editUserIdInput = document.getElementById("edit-user-id");
         const editUserNameInput = document.getElementById("edit-user-name");
@@ -831,7 +871,6 @@
             adminProgressFill.style.width = `${pct}%`;
         }
 
-        // Firestore Listeners
         onSnapshot(eventSettingsDocRef, (docSnap) => {
             if (Date.now() < localOverrideUntil) return;
             if (docSnap.exists()) {
@@ -863,7 +902,6 @@
             renderList();
         });
 
-        // Preset Chips
         document.querySelectorAll(".preset-chip").forEach(chip => {
             chip.addEventListener("click", () => {
                 adminHeaderLabelInput.value = chip.dataset.preset || "Central Warehouse";
@@ -871,6 +909,7 @@
         });
 
         saveHeaderLabelBtn.addEventListener("click", async () => {
+            if (!(await ensureGoogleSignedIn())) return;
             const val = adminHeaderLabelInput.value.trim() || "Central Warehouse";
             eventConfig.headerLabel = val;
             localOverrideUntil = Date.now() + 2500;
@@ -884,6 +923,7 @@
         });
 
         saveDateBtn.addEventListener("click", async () => {
+            if (!(await ensureGoogleSignedIn())) return;
             eventConfig.eventDate = adminEventDateInput.value || "";
             localOverrideUntil = Date.now() + 2500;
             renderEventUI();
@@ -900,12 +940,12 @@
                 alert("Need at least 2 registered users before starting the event!");
                 return;
             }
+            if (!(await ensureGoogleSignedIn())) return;
             if (!confirm("Start the Secret Santa event now? Registered members will be able to draw their matches.")) return;
 
             eventConfig.eventStatus = "started";
             localOverrideUntil = Date.now() + 3000;
             renderEventUI();
-            showToast("🎄 Secret Santa Event Started!");
 
             for (const member of registeredUsers) {
                 if (member.email) {
@@ -920,30 +960,42 @@
 
             try {
                 await setDoc(eventSettingsDocRef, { eventStatus: "started", eventStarted: true }, { merge: true });
+                showToast("🎄 Secret Santa Event Started!");
             } catch (err) {
-                alert("Firestore warning on Start: " + err.message);
+                alert("Error on Start: " + err.message);
             }
         });
 
         pauseEventBtn.addEventListener("click", async () => {
+            if (!(await ensureGoogleSignedIn())) return;
             if (!confirm("Pause the event and return to Registration phase?")) return;
             eventConfig.eventStatus = "registration";
             localOverrideUntil = Date.now() + 3000;
             renderEventUI();
-            showToast("⏸ Event paused (Registration phase)");
-            setDoc(eventSettingsDocRef, { eventStatus: "registration", eventStarted: false }, { merge: true }).catch(() => {});
+            try {
+                await setDoc(eventSettingsDocRef, { eventStatus: "registration", eventStarted: false }, { merge: true });
+                showToast("⏸ Event paused (Registration phase)");
+            } catch (err) {
+                alert("Error pausing event: " + err.message);
+            }
         });
 
         closeEventBtn.addEventListener("click", async () => {
+            if (!(await ensureGoogleSignedIn())) return;
             if (!confirm("Close this Secret Santa event completely?")) return;
             eventConfig.eventStatus = "closed";
             localOverrideUntil = Date.now() + 3000;
             renderEventUI();
-            showToast("🔒 Event closed");
-            setDoc(eventSettingsDocRef, { eventStatus: "closed", eventStarted: false }, { merge: true }).catch(() => {});
+            try {
+                await setDoc(eventSettingsDocRef, { eventStatus: "closed", eventStarted: false }, { merge: true });
+                showToast("🔒 Event closed");
+            } catch (err) {
+                alert("Error closing event: " + err.message);
+            }
         });
 
         clearEventBtn.addEventListener("click", async () => {
+            if (!(await ensureGoogleSignedIn())) return;
             if (!confirm("Clear event back to initial Registration state?")) return;
             regStartInput.value = "";
             regEndInput.value = "";
@@ -952,50 +1004,56 @@
             eventConfig.regEnd = "";
             localOverrideUntil = Date.now() + 3000;
             renderEventUI();
-            showToast("🧹 Event cleared to initial state");
-            setDoc(eventSettingsDocRef, {
-                eventStatus: "registration",
-                eventStarted: false,
-                regStart: "",
-                regEnd: ""
-            }, { merge: true }).catch(() => {});
+            try {
+                await setDoc(eventSettingsDocRef, {
+                    eventStatus: "registration",
+                    eventStarted: false,
+                    regStart: "",
+                    regEnd: ""
+                }, { merge: true });
+                showToast("🧹 Event cleared to initial state");
+            } catch (err) {
+                alert("Error clearing event: " + err.message);
+            }
         });
 
         saveRegWindowBtn.addEventListener("click", async () => {
-            eventConfig.regStart = regStartInput.value || "";
-            eventConfig.regEnd = regEndInput.value || "";
+            if (!(await ensureGoogleSignedIn())) return;
+            const startVal = regStartInput.value || "";
+            const endVal = regEndInput.value || "";
+            if (startVal && endVal && new Date(endVal).getTime() <= new Date(startVal).getTime()) {
+                alert("Reg End time must be after Reg Start time!");
+                return;
+            }
+            eventConfig.regStart = startVal;
+            eventConfig.regEnd = endVal;
             localOverrideUntil = Date.now() + 2500;
             renderEventUI();
-            showToast("✅ Registration window saved!");
-            setDoc(eventSettingsDocRef, {
-                regStart: eventConfig.regStart,
-                regEnd: eventConfig.regEnd
-            }, { merge: true }).catch(() => {});
+            try {
+                await setDoc(eventSettingsDocRef, {
+                    regStart: eventConfig.regStart,
+                    regEnd: eventConfig.regEnd
+                }, { merge: true });
+                showToast("✅ Registration window saved!");
+            } catch (err) {
+                alert("Error saving window: " + err.message);
+            }
         });
 
         clearRegWindowBtn.addEventListener("click", async () => {
+            if (!(await ensureGoogleSignedIn())) return;
             regStartInput.value = "";
             regEndInput.value = "";
             eventConfig.regStart = "";
             eventConfig.regEnd = "";
             localOverrideUntil = Date.now() + 2500;
             renderEventUI();
-            showToast("🧹 Registration window cleared");
-            setDoc(eventSettingsDocRef, { regStart: "", regEnd: "" }, { merge: true }).catch(() => {});
-        });
-
-        tabMembersBtn.addEventListener("click", () => {
-            activeTab = "members";
-            tabMembersBtn.classList.add("active");
-            tabPairsBtn.classList.remove("active");
-            renderList();
-        });
-
-        tabPairsBtn.addEventListener("click", () => {
-            activeTab = "pairs";
-            tabPairsBtn.classList.add("active");
-            tabMembersBtn.classList.remove("active");
-            renderList();
+            try {
+                await setDoc(eventSettingsDocRef, { regStart: "", regEnd: "" }, { merge: true });
+                showToast("🧹 Registration window cleared");
+            } catch (err) {
+                alert("Error clearing window: " + err.message);
+            }
         });
 
         adminSearchInput.addEventListener("input", renderList);
@@ -1003,42 +1061,6 @@
         function renderList() {
             const q = adminSearchInput.value.trim().toLowerCase();
             adminMemberList.innerHTML = "";
-
-            if (activeTab === "pairs") {
-                if (selectedRecords.length === 0) {
-                    adminMemberList.innerHTML = '<p style="text-align:center; color:#888; font-size:12px; padding:14px;">No matches drawn yet.</p>';
-                    return;
-                }
-                const filteredPairs = q
-                    ? selectedRecords.filter(p =>
-                        (p.giverName || "").toLowerCase().includes(q) ||
-                        (p.receiverName || "").toLowerCase().includes(q)
-                    )
-                    : selectedRecords;
-
-                if (filteredPairs.length === 0) {
-                    adminMemberList.innerHTML = '<p style="text-align:center; color:#888; font-size:12px; padding:14px;">No matching pairs.</p>';
-                    return;
-                }
-
-                filteredPairs.forEach(pair => {
-                    const div = document.createElement("div");
-                    div.className = "admin-list-item";
-                    div.innerHTML = `
-                        <div class="admin-user-meta">
-                            <div class="admin-user-name-row">
-                                <span>🎅 ${pair.giverName || "Giver"}</span>
-                                <span style="color:var(--gold);">➔</span>
-                                <span>🎁 ${pair.receiverName || "Receiver"}</span>
-                            </div>
-                            <span class="admin-user-sub">✉️ ${pair.giverEmail || ""}</span>
-                        </div>
-                        <button class="unlock-btn" onclick="unlockUserMatch('${pair.giverId}')" title="Reset this pair">🔄 Reset</button>
-                    `;
-                    adminMemberList.appendChild(div);
-                });
-                return;
-            }
 
             if (registeredUsers.length === 0) {
                 adminMemberList.innerHTML = '<p style="text-align:center; color:#888; font-size:12px; padding:14px;">No registered users yet.</p>';
@@ -1099,6 +1121,7 @@
         };
 
         saveEditUserBtn.addEventListener("click", async () => {
+            if (!(await ensureGoogleSignedIn())) return;
             const userId = editUserIdInput.value;
             const newName = editUserNameInput.value.trim();
             const newEmail = editUserEmailInput.value.trim();
@@ -1130,6 +1153,7 @@
         }
 
         window.removeRegisteredUser = async (userId, encodedName) => {
+            if (!(await ensureGoogleSignedIn())) return;
             const userName = decodeURIComponent(encodedName);
             if (!confirm(`Remove "${userName}"? Drawn matches will also be reset.`)) return;
             try {
@@ -1142,6 +1166,7 @@
         };
 
         window.unlockUserMatch = async (userId) => {
+            if (!(await ensureGoogleSignedIn())) return;
             try {
                 const snap = await getDocs(selectedCol);
                 const batch = writeBatch(db);
@@ -1156,6 +1181,7 @@
         };
 
         resetMatchesBtn.addEventListener("click", async () => {
+            if (!(await ensureGoogleSignedIn())) return;
             if (!confirm("Reset all drawn matches?")) return;
             try {
                 await clearSelectedCollection();
@@ -1166,14 +1192,14 @@
         });
 
         exportCsvBtn.addEventListener("click", () => {
-            const rows = [["Name", "Email", "Wish", "Matched With"]];
+            const rows = [["Name", "Email", "Wish", "Status"]];
             registeredUsers.forEach(u => {
-                const matchObj = selectedRecords.find(s => s.giverId === u.id);
+                const hasMatched = selectedRecords.some(s => s.giverId === u.id);
                 rows.push([
                     u.name || "",
                     u.email || "",
                     u.wish || "",
-                    matchObj ? matchObj.receiverName : "Not Matched"
+                    hasMatched ? "Matched" : "Pending"
                 ]);
             });
             const csvContent = rows
