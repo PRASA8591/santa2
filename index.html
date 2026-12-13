@@ -6,7 +6,7 @@
     <title>🎄 Secret Santa - Medihelp Central Warehouse</title>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Noto+Sans+Sinhala:wght@400;600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    
+
     <style>
         :root {
             --primary: #d90429;
@@ -119,7 +119,7 @@
             transition: background 0.4s ease;
         }
 
-        /* Top Department Branding (Outside Main Frame) */
+        /* Top Department Branding */
         .dept-top-banner {
             position: relative;
             z-index: 12;
@@ -170,7 +170,7 @@
             text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
         }
 
-        /* Twinkling Stars */
+        /* Stars & Snow */
         .stars-container {
             position: fixed;
             top: 0;
@@ -194,7 +194,6 @@
             50% { opacity: 1; transform: scale(1.3); }
         }
 
-        /* Snowfall */
         .snowflake {
             position: fixed;
             top: -15px;
@@ -257,7 +256,7 @@
             to { opacity: 1; }
         }
 
-        /* Top Controls: Sound & Admin */
+        /* Top Controls */
         .top-bar-btn {
             position: fixed;
             top: 16px;
@@ -292,7 +291,7 @@
             border-radius: 28px;
             padding: 30px 24px;
             width: 100%;
-            max-width: 460px;
+            max-width: 470px;
             text-align: center;
             box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), inset 0 0 20px rgba(255, 209, 102, 0.08);
             z-index: 10;
@@ -340,16 +339,29 @@
             margin-bottom: 10px;
         }
 
-        .event-date-pill {
+        .status-pills-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+
+        .event-date-pill, .phase-pill {
             display: inline-block;
             background: rgba(255, 209, 102, 0.14);
             border: 1px solid rgba(255, 209, 102, 0.4);
             color: var(--gold);
-            padding: 6px 14px;
+            padding: 5px 12px;
             border-radius: 20px;
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 600;
-            margin-bottom: 8px;
+        }
+
+        .phase-pill.live {
+            background: rgba(43, 147, 72, 0.25);
+            border-color: #74c69d;
+            color: #d8f3dc;
         }
 
         .countdown-box {
@@ -360,6 +372,7 @@
             font-size: 11.5px;
             color: #e2e8f0;
             margin-bottom: 12px;
+            line-height: 1.5;
         }
 
         .countdown-nums {
@@ -409,102 +422,183 @@
             text-align: left;
         }
 
-        input[type="text"], input[type="password"], input[type="date"] {
+        .input-label {
+            display: block;
+            font-size: 11.5px;
+            color: var(--gold);
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        input[type="text"], input[type="date"], input[type="datetime-local"], textarea {
             width: 100%;
-            padding: 13px 16px;
+            padding: 12px 15px;
             border-radius: 14px;
             border: 1px solid rgba(255, 255, 255, 0.25);
             background: rgba(0, 0, 0, 0.45);
             color: #fff;
-            font-size: 14px;
+            font-size: 13.5px;
             outline: none;
             transition: 0.3s;
         }
 
-        input[type="date"]::-webkit-calendar-picker-indicator {
+        textarea {
+            resize: vertical;
+            min-height: 76px;
+        }
+
+        input[type="date"]::-webkit-calendar-picker-indicator,
+        input[type="datetime-local"]::-webkit-calendar-picker-indicator {
             filter: invert(1);
             cursor: pointer;
         }
 
-        input:focus {
+        input:focus, textarea:focus {
             border-color: var(--gold);
             box-shadow: 0 0 15px rgba(255, 209, 102, 0.35);
         }
 
         .status-alert {
             margin-bottom: 14px;
-            padding: 10px 12px;
+            padding: 11px 13px;
             border-radius: 12px;
             font-size: 12px;
+            line-height: 1.5;
             text-align: left;
             display: none;
         }
 
-        .status-alert.found-lock {
+        .status-alert.info-msg {
             display: block;
-            background: rgba(217, 4, 41, 0.22);
-            border: 1px solid rgba(255, 77, 109, 0.55);
-            color: #ffb3c1;
+            background: rgba(59, 130, 246, 0.16);
+            border: 1px solid rgba(147, 197, 253, 0.45);
+            color: #dbeafe;
+        }
+
+        .status-alert.success-msg {
+            display: block;
+            background: rgba(43, 147, 72, 0.22);
+            border: 1px solid rgba(116, 198, 157, 0.55);
+            color: #d8f3dc;
+        }
+
+        .status-alert.warn-msg {
+            display: block;
+            background: rgba(217, 119, 6, 0.22);
+            border: 1px solid rgba(253, 230, 138, 0.55);
+            color: #fef08a;
         }
 
         .status-alert.error-msg {
             display: block;
-            background: rgba(217, 4, 41, 0.18);
-            border: 1px solid rgba(255, 77, 109, 0.45);
+            background: rgba(217, 4, 41, 0.22);
+            border: 1px solid rgba(255, 77, 109, 0.55);
             color: #ffccd5;
         }
 
-        .autocomplete-list {
-            position: absolute;
-            top: 106%;
-            left: 0;
-            right: 0;
-            background: var(--dropdown-bg);
-            border: 1px solid var(--gold);
-            border-radius: 14px;
-            max-height: 190px;
-            overflow-y: auto;
-            z-index: 99;
-            box-shadow: 0 12px 30px rgba(0,0,0,0.8);
-            display: none;
-        }
-
-        .autocomplete-item {
-            padding: 11px 15px;
-            cursor: pointer;
-            border-bottom: 1px solid rgba(255,255,255,0.08);
-            font-size: 13px;
+        .google-account-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
-            transition: 0.2s;
+            gap: 10px;
+            text-align: left;
         }
 
-        .autocomplete-item:hover {
-            background: var(--primary);
+        .google-user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
         }
 
-        .mini-lock-tag {
-            font-size: 10px;
-            background: rgba(255, 255, 255, 0.14);
-            color: var(--gold);
-            padding: 2px 7px;
-            border-radius: 8px;
+        .google-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1.5px solid var(--gold);
+            background: rgba(255,255,255,0.12);
+            flex-shrink: 0;
+        }
+
+        .google-user-text {
+            min-width: 0;
+        }
+
+        .google-user-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: #fff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .google-user-email {
+            font-size: 11px;
+            color: #cbd5e1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .signout-mini-btn {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #f1f5f9;
+            padding: 6px 10px;
+            border-radius: 10px;
+            font-size: 11px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .signout-mini-btn:hover {
+            background: rgba(217, 4, 41, 0.35);
         }
 
         /* Buttons */
         .btn {
             width: 100%;
-            padding: 14px;
+            padding: 13px 14px;
             border: none;
             border-radius: 14px;
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s ease;
             text-transform: uppercase;
-            letter-spacing: 0.8px;
+            letter-spacing: 0.7px;
+        }
+
+        .btn-google {
+            background: #ffffff;
+            color: #1f2937;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-transform: none;
+            letter-spacing: 0.2px;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 13px 16px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
+        }
+
+        .btn-google:hover:not(:disabled) {
+            background: #f3f4f6;
+            transform: translateY(-2px);
+        }
+
+        .btn-google:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
         }
 
         .btn-primary {
@@ -536,8 +630,8 @@
             background: linear-gradient(45deg, #1b4332, #40916c);
             border: 1px solid #74c69d;
             color: white;
-            font-size: 17px;
-            padding: 17px;
+            font-size: 16px;
+            padding: 16px;
             box-shadow: 0 8px 25px rgba(64, 145, 108, 0.5);
             animation: pulse 1.6s infinite;
         }
@@ -552,25 +646,12 @@
             background: rgba(255, 255, 255, 0.12);
             color: #fff;
             margin-top: 10px;
-            font-size: 13px;
+            font-size: 12.5px;
             padding: 11px;
         }
 
         .btn-secondary:hover {
             background: rgba(255, 255, 255, 0.2);
-        }
-
-        .btn-download {
-            background: linear-gradient(45deg, #1b4332, #2d6a4f);
-            border: 1px solid rgba(116, 198, 157, 0.45);
-            color: #d8f3dc;
-            margin-top: 8px;
-            font-size: 12.5px;
-            padding: 11px;
-        }
-
-        .btn-download:hover {
-            background: linear-gradient(45deg, #2d6a4f, #40916c);
         }
 
         /* Steps */
@@ -602,7 +683,7 @@
         .scratch-stage {
             position: relative;
             width: 100%;
-            min-height: 145px;
+            min-height: 150px;
             background: rgba(0, 0, 0, 0.5);
             border: 2px dashed var(--gold);
             border-radius: 20px;
@@ -635,9 +716,10 @@
             background: rgba(255, 209, 102, 0.14);
             border: 1px solid rgba(255, 209, 102, 0.4);
             color: #fff3b0;
-            padding: 7px 12px;
+            padding: 8px 12px;
             border-radius: 10px;
             font-size: 12px;
+            line-height: 1.45;
             display: none;
         }
 
@@ -759,10 +841,60 @@
             font-size: 11px;
             color: #cbd5e1;
             margin-bottom: 8px;
+            line-height: 1.45;
+        }
+
+        .event-control-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-top: 8px;
+        }
+
+        .event-status-text {
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .event-status-text.started {
+            color: #74c69d;
+        }
+
+        .event-status-text.not-started {
+            color: #fcd34d;
+        }
+
+        .btn-start-event {
+            background: linear-gradient(45deg, #2b9348, #52b788);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 9px 14px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .btn-stop-event {
+            background: rgba(217, 4, 41, 0.28);
+            border: 1px solid rgba(255, 77, 109, 0.55);
+            color: #ffccd5;
+            border-radius: 10px;
+            padding: 9px 12px;
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
         }
 
         .admin-list {
-            max-height: 185px;
+            max-height: 210px;
             overflow-y: auto;
             margin: 8px 0 12px;
             text-align: left;
@@ -777,29 +909,44 @@
             justify-content: space-between;
             align-items: center;
             gap: 8px;
-            padding: 8px 10px;
+            padding: 9px 10px;
             border-bottom: 1px solid rgba(255,255,255,0.08);
-            font-size: 13px;
+            font-size: 12.5px;
         }
 
         .admin-user-meta {
             display: flex;
             flex-direction: column;
             gap: 2px;
+            min-width: 0;
+        }
+
+        .admin-user-name-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 4px;
+            font-weight: 600;
         }
 
         .admin-user-sub {
             font-size: 11px;
             color: #cbd5e1;
+            word-break: break-word;
+        }
+
+        .admin-user-wish {
+            font-size: 11px;
+            color: #fde68a;
+            word-break: break-word;
         }
 
         .badge {
             font-size: 10px;
-            padding: 2px 8px;
+            padding: 2px 7px;
             border-radius: 10px;
             background: #2b9348;
             color: #fff;
-            margin-left: 4px;
         }
 
         .badge.pending { background: #555; }
@@ -811,22 +958,12 @@
             flex-shrink: 0;
         }
 
-        .copy-pass-btn, .hint-edit-btn {
-            background: rgba(59, 130, 246, 0.22);
-            border: 1px solid rgba(147, 197, 253, 0.45);
-            color: #bfdbfe;
-            padding: 4px 7px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 11px;
-        }
-
         .unlock-btn {
             background: rgba(255, 209, 102, 0.2);
             border: 1px solid rgba(255, 209, 102, 0.5);
             color: var(--gold);
-            padding: 4px 8px;
-            border-radius: 6px;
+            padding: 5px 8px;
+            border-radius: 7px;
             cursor: pointer;
             font-size: 11px;
         }
@@ -835,10 +972,17 @@
             background: #d90429;
             border: none;
             color: white;
-            padding: 4px 9px;
-            border-radius: 6px;
+            padding: 5px 9px;
+            border-radius: 7px;
             cursor: pointer;
-            font-size: 12px;
+            font-size: 11.5px;
+        }
+
+        .flex-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 8px;
         }
 
         .flex-row {
@@ -951,6 +1095,7 @@
             .dept-logo-box { padding: 8px 15px; border-radius: 16px; }
             .dept-logo-img { max-height: 46px; max-width: 165px; }
             .dept-warehouse-label { font-size: 11.5px; letter-spacing: 1.2px; padding: 4px 13px; }
+            .flex-2col { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -1000,7 +1145,7 @@
     <button class="top-bar-btn sound-btn" id="sound-toggle-btn" title="Toggle Christmas Music & SFX">🔊 Music & SFX</button>
     <button class="top-bar-btn admin-btn" id="open-admin-btn">⚙️ Admin</button>
 
-    <!-- Top Department Header (Outside Main Frame) -->
+    <!-- Top Department Header -->
     <header class="dept-top-banner" id="dept-banner">
         <div class="dept-logo-box" id="dept-logo-box">
             <img src="./medihelp.logo" alt="Medihelp Logo" class="dept-logo-img" id="medihelp-logo-img">
@@ -1014,8 +1159,13 @@
         <div class="header-icon">🎅</div>
         <h1>Secret Santa</h1>
         <p class="subtitle">✨ Find out who you're gifting this Christmas! ✨</p>
-        <div class="event-date-pill" id="event-date-badge">📅 Event Date: Loading...</div>
-        <div class="countdown-box" id="countdown-display">⏳ Countdown: Set event date in Admin</div>
+
+        <div class="status-pills-row">
+            <div class="event-date-pill" id="event-date-badge">📅 Event Date: Loading...</div>
+            <div class="phase-pill" id="phase-badge">⏳ Registration Mode</div>
+        </div>
+
+        <div class="countdown-box" id="countdown-display">⏳ Loading event schedule...</div>
 
         <div class="utility-row">
             <button type="button" class="pill-action-btn" id="how-to-use-btn">📖 How to Use / භාවිතා කරන විදිහ</button>
@@ -1029,29 +1179,60 @@
             </select>
         </div>
 
-        <!-- STEP 1: Select Name & Enter Password -->
+        <!-- STEP 1: Google Sign-In & First-Time Registration / Event Check -->
         <div id="step-1" class="step active">
-            <div class="input-group">
-                <input type="text" id="name-input" placeholder="🔍 Type & select your name..." autocomplete="off">
-                <div id="autocomplete-list" class="autocomplete-list"></div>
+            <div id="signed-out-box">
+                <button type="button" class="btn btn-google" id="google-login-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.54-1.14 2.85-2.4 3.72v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.72z"/>
+                        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+                        <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+                        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+                    </svg>
+                    <span>Continue with Google</span>
+                </button>
             </div>
 
-            <div class="input-group" id="password-group" style="display: none;">
-                <input type="password" id="user-password-input" placeholder="🔒 Enter your password..." autocomplete="off">
+            <div id="signed-in-box" style="display: none;">
+                <div class="google-account-card">
+                    <div class="google-user-info">
+                        <img id="google-user-photo" class="google-avatar" src="" alt="Avatar">
+                        <div class="google-user-text">
+                            <div class="google-user-name" id="google-user-name">User</div>
+                            <div class="google-user-email" id="google-user-email">email@example.com</div>
+                        </div>
+                    </div>
+                    <button type="button" class="signout-mini-btn" id="google-logout-btn">Sign Out</button>
+                </div>
+
+                <!-- First-Time Registration Form -->
+                <div id="registration-form-box" style="display: none;">
+                    <div class="input-group">
+                        <label class="input-label" for="reg-display-name">👤 Your Name</label>
+                        <input type="text" id="reg-display-name" placeholder="Enter your full or preferred name..." autocomplete="off">
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label" for="reg-santa-wish">🎁 What do you like / wish from Santa? (Gift Hint)</label>
+                        <textarea id="reg-santa-wish" placeholder="e.g. Coffee mug, chocolates, notebook, or anything simple & thoughtful..."></textarea>
+                    </div>
+
+                    <button type="button" id="save-registration-btn" class="btn btn-primary">Register for Secret Santa ✨</button>
+                </div>
             </div>
 
             <div id="user-status-alert" class="status-alert"></div>
 
-            <button id="next-btn" class="btn btn-primary" disabled>Next ➔</button>
+            <button id="next-btn" class="btn btn-primary" style="display: none;">Continue to Match ➔</button>
             <div class="db-status" id="db-status">⏳ Connecting to Santa's Cloud...</div>
         </div>
 
         <!-- STEP 2: Find Match -->
         <div id="step-2" class="step">
-            <p style="margin-bottom: 12px; font-size: 16px;">Merry Christmas, <strong id="selected-user-display" style="color: var(--gold);"></strong>! 🎄</p>
-            <p style="font-size: 13px; color: #ddd; margin-bottom: 24px;">Make sure nobody is looking at your screen before revealing your Secret Santa match!</p>
+            <p style="margin-bottom: 10px; font-size: 16px;">Merry Christmas, <strong id="selected-user-display" style="color: var(--gold);"></strong>! 🎄</p>
+            <p style="font-size: 13px; color: #ddd; margin-bottom: 22px;">Make sure nobody is looking at your screen before revealing your Secret Santa match!</p>
             <button id="find-btn" class="btn btn-find">🎁 Find My Match</button>
-            <button id="back-btn" class="btn btn-secondary">← Change Name</button>
+            <button id="back-btn" class="btn btn-secondary">← Back</button>
         </div>
 
         <!-- STEP 3: Loading -->
@@ -1097,10 +1278,10 @@
         <div id="step-admin" class="step">
             <h3 style="color: var(--gold); margin-bottom: 10px;">⚙️ Santa's Admin Panel</h3>
 
-            <!-- Live Selection Progress Counter -->
+            <!-- Live Match Progress Counter -->
             <div class="progress-card">
                 <div class="progress-top">
-                    <span id="admin-progress-label">Selected: 0 / 0</span>
+                    <span id="admin-progress-label">Registered: 0 | Matched: 0</span>
                     <span id="admin-progress-pct">0%</span>
                 </div>
                 <div class="progress-track">
@@ -1108,35 +1289,56 @@
                 </div>
             </div>
 
-            <!-- Event Date Setter -->
+            <!-- Event Start Control & Event Date -->
             <div class="admin-section-box">
-                <label class="admin-label" for="admin-event-date">📅 Set Secret Santa Event Date</label>
-                <div class="flex-row">
-                    <input type="date" id="admin-event-date" style="padding: 9px 12px;">
-                    <button id="save-date-btn" class="btn btn-primary" style="width: auto; padding: 9px 15px; font-size: 12px;">Save</button>
-                </div>
-            </div>
+                <span class="admin-label">🚀 Event Start Control & Gift Exchange Date</span>
+                <p class="admin-hint">Review registered members below first, remove anyone unwanted, then start the event when ready.</p>
 
-            <!-- Add Member (Auto Password + Optional Gift Hint) -->
-            <div class="admin-section-box">
-                <span class="admin-label">➕ Add Member (Auto Password)</span>
-                <p class="admin-hint">Password format: First letter Cap + lowercase rest + @ + 3 digits (e.g. Punsara@482)</p>
                 <div class="flex-row" style="margin-bottom: 8px;">
-                    <input type="text" id="new-member-name" placeholder="Member name..." style="padding: 10px;">
-                    <button id="add-member-btn" class="btn btn-primary" style="width: auto; padding: 10px 16px; font-size: 12px;">Add</button>
+                    <input type="date" id="admin-event-date" style="padding: 9px 12px;">
+                    <button id="save-date-btn" class="btn btn-primary" style="width: auto; padding: 9px 15px; font-size: 12px;">Save Date</button>
                 </div>
-                <input type="text" id="new-member-hint" placeholder="Optional gift hint / wishlist (e.g. Snacks, Mug)..." style="padding: 9px 12px; font-size: 12.5px;">
+
+                <div class="event-control-banner">
+                    <div>
+                        <div style="font-size: 10.5px; color: #cbd5e1;">Current Event State:</div>
+                        <div id="admin-event-state-label" class="event-status-text not-started">⏸ Not Started Yet</div>
+                    </div>
+                    <div style="display: flex; gap: 6px;">
+                        <button type="button" id="start-event-btn" class="btn-start-event">▶ Start Event</button>
+                        <button type="button" id="stop-event-btn" class="btn-stop-event" style="display: none;">⏸ Pause</button>
+                    </div>
+                </div>
             </div>
 
-            <!-- Search Filter in Admin -->
+            <!-- Registration Time Window -->
+            <div class="admin-section-box">
+                <span class="admin-label">🕒 Registration Time Period (Optional)</span>
+                <p class="admin-hint">Leave blank if you want registration open anytime until you start the event.</p>
+                <div class="flex-2col">
+                    <div>
+                        <label class="input-label" for="reg-start-input">Reg Start</label>
+                        <input type="datetime-local" id="reg-start-input" style="padding: 8px 10px; font-size: 12px;">
+                    </div>
+                    <div>
+                        <label class="input-label" for="reg-end-input">Reg End</label>
+                        <input type="datetime-local" id="reg-end-input" style="padding: 8px 10px; font-size: 12px;">
+                    </div>
+                </div>
+                <div class="flex-row">
+                    <button type="button" id="save-reg-window-btn" class="btn btn-primary" style="padding: 9px 12px; font-size: 11.5px;">Save Window</button>
+                    <button type="button" id="clear-reg-window-btn" class="btn btn-secondary" style="margin-top: 0; width: auto; padding: 9px 12px; font-size: 11.5px;">Clear</button>
+                </div>
+            </div>
+
+            <!-- Registered Members List -->
             <div style="margin-bottom: 6px;">
-                <input type="text" id="admin-search-input" placeholder="🔎 Filter members in list..." style="padding: 9px 13px; font-size: 12.5px;">
+                <input type="text" id="admin-search-input" placeholder="🔎 Search registered name or email..." style="padding: 9px 13px; font-size: 12.5px;">
             </div>
 
             <div class="admin-list" id="admin-member-list"></div>
 
-            <button id="download-users-btn" class="btn btn-download">📥 Download Users & Passwords</button>
-            <button id="reset-matches-btn" class="btn btn-secondary" style="background: #9b001c; margin-top: 8px;">🔄 Reset All Selections</button>
+            <button id="reset-matches-btn" class="btn btn-secondary" style="background: #9b001c; margin-top: 6px;">🔄 Reset All Match Selections</button>
             <button id="close-admin-btn" class="btn btn-secondary">← Back to App</button>
         </div>
     </div>
@@ -1152,11 +1354,11 @@
             <div class="guide-block">
                 <h3>සිංහලෙන්</h3>
                 <ol class="guide-list">
-                    <li><strong>නම තෝරන්න:</strong> පළමු කොටුවේ ඔබේ නම ටයිප් කර පහළින් පෙන්වන ලැයිස්තුවෙන් ඔබේ නම ක්ලික් කරන්න.</li>
-                    <li><strong>Already Found පරීක්ෂාව:</strong> ඔබ දැනටමත් ඔබේ match එක බලා ඇත්නම්, නම තෝරද්දීම <em>Already Found</em> ලෙස පෙන්වන අතර නැවත ඉදිරියට යා නොහැක.</li>
-                    <li><strong>Password ඇතුළත් කරන්න:</strong> තවමත් බලා නැති නම්, ඔබට ලබා දී ඇති Password එක නිවැරදිව ඇතුළත් කර <strong>Next</strong> ඔබන්න.</li>
-                    <li><strong>Find My Match & Scratch:</strong> <strong>Find My Match</strong> බට්න් එක ක්ලික් කළ පසු, animation එක අවසානයේ පෙන්වන card එක scratch කර (හරි tap කර) ඔබ තෑග්ග දිය යුතු කෙනාගේ නම බලාගන්න.</li>
-                    <li><strong>තෑගි ලෑස්ති කර ගෙන එන්න:</strong> නියමිත Event දිනය වන විට තෑගි ටික කල්තියා ලෑස්ති කරගෙන, <strong>එම දිනයට අනිවාර්යයෙන්ම රැගෙන එන්න</strong>. ඉහළ වම්පස බට්න් එකෙන් music සහ sound effects mute/unmute කළ හැක.</li>
+                    <li><strong>Google Login:</strong> <em>Continue with Google</em> බට්න් එක ඔබා ඔබේ Google ගිණුමෙන් sign in වන්න.</li>
+                    <li><strong>Register & Wish:</strong> නියමිත කාලය තුළ පළමු වරට login වන විට, ඔබේ නම සහ Santa ගෙන් ඉල්ලන්න කැමති දේ (Gift hint) ඇතුළත් කර register වන්න.</li>
+                    <li><strong>Event Start වන තෙක් රැඳී සිටින්න:</strong> Admin විසින් list එක check කර Event එක <strong>Start</strong> කරන තෙක් රැඳී සිටින්න. Event එක පටන් ගන්න කලින් login වුවහොත් <em>Event not started yet</em> ලෙස පෙන්වයි.</li>
+                    <li><strong>Find My Match & Scratch:</strong> Event එක start වූ පසු නැවත Google login වී <strong>Find My Match</strong> ඔබා, card එක scratch කර (හරි tap කර) ඔබ තෑග්ග දිය යුතු කෙනාගේ නම සහ එයාලගේ wish/hint එක බලාගන්න.</li>
+                    <li><strong>තෑගි ලෑස්ති කර ගෙන එන්න:</strong> නියමිත Event දිනයට තෑග්ග රැගෙන එන්න.</li>
                 </ol>
                 <div class="budget-highlight-box">
                     🎁 වැදගත්: මේකට ලොකු ගණන් වල තෑගි ඕනි නෑ! සරල, ආදරණීය පොඩි තෑග්ගක් වුණත් හොඳටම ඇති.
@@ -1166,11 +1368,11 @@
             <div class="guide-block">
                 <h3>In English</h3>
                 <ol class="guide-list">
-                    <li><strong>Select Your Name:</strong> Type your name in the box and click your name from the dropdown suggestions.</li>
-                    <li><strong>One-Time Check (Already Found):</strong> If you have already checked your match, it will show <em>Already Found</em> and block another try.</li>
-                    <li><strong>Enter Password:</strong> If you haven't checked yet, enter your password and tap <strong>Next</strong>.</li>
-                    <li><strong>Find My Match & Scratch:</strong> Tap <strong>Find My Match</strong>, then scratch the card (or tap to reveal) to see who you are gifting.</li>
-                    <li><strong>Prepare & Bring Your Gift:</strong> Have your gift ready ahead of the event date and <strong>make sure to bring it on that day</strong>. Use the top-left button anytime to mute/unmute music & sound effects.</li>
+                    <li><strong>Sign in with Google:</strong> Tap <em>Continue with Google</em> to authenticate with your Google account.</li>
+                    <li><strong>Register & Share Wish:</strong> During the registration window, enter your name and your Santa wish / gift hint to register.</li>
+                    <li><strong>Wait for Event Start:</strong> Once Admin reviews the list and starts the event, sign in again to draw your match. Signing in before start shows <em>Event not started yet</em>.</li>
+                    <li><strong>Scratch to Reveal:</strong> Tap <strong>Find My Match</strong>, scratch the card (or tap to reveal) to see your match and their gift hint.</li>
+                    <li><strong>Bring Your Gift:</strong> Have your gift ready and bring it on the event day.</li>
                 </ol>
                 <div class="budget-highlight-box">
                     🎁 IMPORTANT: Expensive gifts are NOT required! A thoughtful, simple little gift is more than enough.
@@ -1184,16 +1386,23 @@
     <!-- Firebase SDK v13.4.0 -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-        import { 
-            getFirestore, 
-            collection, 
-            addDoc, 
-            deleteDoc, 
-            doc, 
+        import {
+            getAuth,
+            GoogleAuthProvider,
+            signInWithPopup,
+            signOut,
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+        import {
+            getFirestore,
+            collection,
+            addDoc,
+            deleteDoc,
+            doc,
             setDoc,
-            updateDoc, 
-            onSnapshot, 
-            query, 
+            updateDoc,
+            onSnapshot,
+            query,
             orderBy,
             getDocs,
             writeBatch
@@ -1211,31 +1420,23 @@
         const ADMIN_PIN = "8591";
 
         const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const googleProvider = new GoogleAuthProvider();
         const db = getFirestore(app);
 
-        // Firestore Collections
-        const usersCol = collection(db, "users");
+        // Firestore Collections & Config Doc
+        const registrationsCol = collection(db, "registrations");
         const selectedCol = collection(db, "selected");
         const eventSettingsDocRef = doc(db, "event_settings", "event_config");
 
-        // Medihelp Logo fallback if file isn't present yet
+        // Medihelp Logo fallback
         const medihelpLogoImg = document.getElementById("medihelp-logo-img");
         const deptLogoBox = document.getElementById("dept-logo-box");
         medihelpLogoImg.addEventListener("error", () => {
             deptLogoBox.style.display = "none";
         });
 
-        // Auto Password Generator: First letter capital + rest lowercase + @ + 3 digits
-        function generateUserPassword(rawName) {
-            const cleanFirstWord = rawName.trim().split(/\s+/)[0].replace(/[^a-zA-Z]/g, "");
-            const basePart = cleanFirstWord
-                ? cleanFirstWord.charAt(0).toUpperCase() + cleanFirstWord.slice(1).toLowerCase()
-                : "Santa";
-            const threeDigits = Math.floor(100 + Math.random() * 900);
-            return `${basePart}@${threeDigits}`;
-        }
-
-        // MP3 Audio + Mini Festive Sound Effects (Web Audio API)
+        // Audio & SFX
         const xmasAudio = document.getElementById("xmas-audio");
         const soundBtn = document.getElementById("sound-toggle-btn");
         let isMuted = false;
@@ -1273,26 +1474,19 @@
             osc.stop(now + duration + 0.02);
         }
 
-        function playClickSfx() {
-            playTone(620, 0.08, "triangle", 0.035, 0);
-        }
-
+        function playClickSfx() { playTone(620, 0.08, "triangle", 0.035, 0); }
         function playFindSfx() {
             playTone(523.25, 0.12, "triangle", 0.045, 0);
             playTone(659.25, 0.12, "triangle", 0.045, 0.09);
             playTone(783.99, 0.18, "triangle", 0.05, 0.18);
         }
-
         function playScratchSfx() {
             if (isMuted) return;
             const nowMs = Date.now();
             if (nowMs - lastScratchSfxTime < 85) return;
             lastScratchSfxTime = nowMs;
-
-            const randomSparkleFreq = 950 + Math.floor(Math.random() * 550);
-            playTone(randomSparkleFreq, 0.045, "sine", 0.022, 0);
+            playTone(950 + Math.floor(Math.random() * 550), 0.045, "sine", 0.022, 0);
         }
-
         function playRevealChimeSfx() {
             playTone(587.33, 0.14, "sine", 0.05, 0);
             playTone(739.99, 0.14, "sine", 0.05, 0.1);
@@ -1326,211 +1520,275 @@
             }
         });
 
-        // Theme Selector (6 themes)
+        // Theme Selector
         const themeSelect = document.getElementById("theme-select");
-        const themeClasses = [
-            "theme-midnight",
-            "theme-candycane",
-            "theme-aurora",
-            "theme-berry",
-            "theme-workshop"
-        ];
-
+        const themeClasses = ["theme-midnight", "theme-candycane", "theme-aurora", "theme-berry", "theme-workshop"];
         themeSelect.addEventListener("change", () => {
             playClickSfx();
             document.body.classList.remove(...themeClasses);
             const chosen = themeSelect.value;
-            if (chosen !== "festive") {
-                document.body.classList.add(`theme-${chosen}`);
-            }
+            if (chosen !== "festive") document.body.classList.add(`theme-${chosen}`);
         });
 
         // App State
-        let usersList = [];
+        let currentGoogleUser = null;
+        let registeredUsers = [];
         let selectedRecords = [];
-        let selectedUser = null;
-        let currentEventDate = "";
+        let eventConfig = {
+            eventDate: "",
+            eventStarted: false,
+            regStart: "",
+            regEnd: ""
+        };
         let countdownInterval = null;
 
         // DOM Elements
-        const nameInput = document.getElementById('name-input');
-        const passwordGroup = document.getElementById('password-group');
-        const userPasswordInput = document.getElementById('user-password-input');
-        const userStatusAlert = document.getElementById('user-status-alert');
-        const autocompleteList = document.getElementById('autocomplete-list');
-        const nextBtn = document.getElementById('next-btn');
-        const findBtn = document.getElementById('find-btn');
-        const backBtn = document.getElementById('back-btn');
-        const continueEndBtn = document.getElementById('continue-end-btn');
-        const finishBtn = document.getElementById('finish-btn');
-        const selectedUserDisplay = document.getElementById('selected-user-display');
-        const matchResult = document.getElementById('match-result');
-        const receiverHintBox = document.getElementById('receiver-hint-box');
-        const loadingText = document.getElementById('loading-text');
-        const dbStatus = document.getElementById('db-status');
-        const eventDateBadge = document.getElementById('event-date-badge');
-        const countdownDisplay = document.getElementById('countdown-display');
-        const endEventDate = document.getElementById('end-event-date');
+        const googleLoginBtn = document.getElementById("google-login-btn");
+        const googleLogoutBtn = document.getElementById("google-logout-btn");
+        const signedOutBox = document.getElementById("signed-out-box");
+        const signedInBox = document.getElementById("signed-in-box");
+        const googleUserPhoto = document.getElementById("google-user-photo");
+        const googleUserName = document.getElementById("google-user-name");
+        const googleUserEmail = document.getElementById("google-user-email");
+        const registrationFormBox = document.getElementById("registration-form-box");
+        const regDisplayName = document.getElementById("reg-display-name");
+        const regSantaWish = document.getElementById("reg-santa-wish");
+        const saveRegistrationBtn = document.getElementById("save-registration-btn");
+        const userStatusAlert = document.getElementById("user-status-alert");
+        const nextBtn = document.getElementById("next-btn");
+
+        const findBtn = document.getElementById("find-btn");
+        const backBtn = document.getElementById("back-btn");
+        const continueEndBtn = document.getElementById("continue-end-btn");
+        const finishBtn = document.getElementById("finish-btn");
+        const selectedUserDisplay = document.getElementById("selected-user-display");
+        const matchResult = document.getElementById("match-result");
+        const receiverHintBox = document.getElementById("receiver-hint-box");
+        const loadingText = document.getElementById("loading-text");
+        const dbStatus = document.getElementById("db-status");
+        const eventDateBadge = document.getElementById("event-date-badge");
+        const phaseBadge = document.getElementById("phase-badge");
+        const countdownDisplay = document.getElementById("countdown-display");
+        const endEventDate = document.getElementById("end-event-date");
 
         // Scratch Card Elements
-        const scratchStage = document.getElementById('scratch-stage');
-        const scratchCanvas = document.getElementById('scratch-canvas');
-        const scratchCtx = scratchCanvas.getContext('2d');
-        const scratchHelperText = document.getElementById('scratch-helper-text');
-        const instantRevealBtn = document.getElementById('instant-reveal-btn');
+        const scratchStage = document.getElementById("scratch-stage");
+        const scratchCanvas = document.getElementById("scratch-canvas");
+        const scratchCtx = scratchCanvas.getContext("2d");
+        const scratchHelperText = document.getElementById("scratch-helper-text");
+        const instantRevealBtn = document.getElementById("instant-reveal-btn");
         let isScratching = false;
         let isScratchedRevealed = false;
 
-        // How To Use Modal Elements
-        const howToModal = document.getElementById('how-to-modal');
-        const howToUseBtn = document.getElementById('how-to-use-btn');
-        const closeHowToBtn = document.getElementById('close-how-to-btn');
-        const gotItBtn = document.getElementById('got-it-btn');
-
-        howToUseBtn.addEventListener('click', () => {
-            playClickSfx();
-            howToModal.classList.add('open');
-        });
-        closeHowToBtn.addEventListener('click', () => {
-            playClickSfx();
-            howToModal.classList.remove('open');
-        });
-        gotItBtn.addEventListener('click', () => {
-            playClickSfx();
-            howToModal.classList.remove('open');
-        });
-        howToModal.addEventListener('click', (e) => {
-            if (e.target === howToModal) howToModal.classList.remove('open');
-        });
+        // How To Use Modal
+        const howToModal = document.getElementById("how-to-modal");
+        document.getElementById("how-to-use-btn").addEventListener("click", () => { playClickSfx(); howToModal.classList.add("open"); });
+        document.getElementById("close-how-to-btn").addEventListener("click", () => { playClickSfx(); howToModal.classList.remove("open"); });
+        document.getElementById("got-it-btn").addEventListener("click", () => { playClickSfx(); howToModal.classList.remove("open"); });
+        howToModal.addEventListener("click", (e) => { if (e.target === howToModal) howToModal.classList.remove("open"); });
 
         // Admin Elements
-        const openAdminBtn = document.getElementById('open-admin-btn');
-        const closeAdminBtn = document.getElementById('close-admin-btn');
-        const addMemberBtn = document.getElementById('add-member-btn');
-        const newMemberNameInput = document.getElementById('new-member-name');
-        const newMemberHintInput = document.getElementById('new-member-hint');
-        const adminSearchInput = document.getElementById('admin-search-input');
-        const adminMemberList = document.getElementById('admin-member-list');
-        const adminProgressLabel = document.getElementById('admin-progress-label');
-        const adminProgressPct = document.getElementById('admin-progress-pct');
-        const adminProgressFill = document.getElementById('admin-progress-fill');
-        const downloadUsersBtn = document.getElementById('download-users-btn');
-        const resetMatchesBtn = document.getElementById('reset-matches-btn');
-        const adminEventDateInput = document.getElementById('admin-event-date');
-        const saveDateBtn = document.getElementById('save-date-btn');
+        const openAdminBtn = document.getElementById("open-admin-btn");
+        const closeAdminBtn = document.getElementById("close-admin-btn");
+        const adminEventDateInput = document.getElementById("admin-event-date");
+        const saveDateBtn = document.getElementById("save-date-btn");
+        const adminEventStateLabel = document.getElementById("admin-event-state-label");
+        const startEventBtn = document.getElementById("start-event-btn");
+        const stopEventBtn = document.getElementById("stop-event-btn");
+        const regStartInput = document.getElementById("reg-start-input");
+        const regEndInput = document.getElementById("reg-end-input");
+        const saveRegWindowBtn = document.getElementById("save-reg-window-btn");
+        const clearRegWindowBtn = document.getElementById("clear-reg-window-btn");
+        const adminSearchInput = document.getElementById("admin-search-input");
+        const adminMemberList = document.getElementById("admin-member-list");
+        const adminProgressLabel = document.getElementById("admin-progress-label");
+        const adminProgressPct = document.getElementById("admin-progress-pct");
+        const adminProgressFill = document.getElementById("admin-progress-fill");
+        const resetMatchesBtn = document.getElementById("reset-matches-btn");
 
         function showStep(stepId) {
-            document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
-            document.getElementById(stepId).classList.add('active');
+            document.querySelectorAll(".step").forEach(el => el.classList.remove("active"));
+            document.getElementById(stepId).classList.add("active");
         }
 
         function formatEventDate(dateStr) {
             if (!dateStr) return "📅 Event Date: To be announced";
             const d = new Date(dateStr + "T00:00:00");
             if (isNaN(d.getTime())) return `📅 Event Date: ${dateStr}`;
-            return "📅 Gift Day: " + d.toLocaleDateString("en-GB", {
-                day: "numeric",
-                month: "short",
-                year: "numeric"
-            });
+            return "📅 Gift Day: " + d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
         }
 
-        function updateCountdown() {
-            if (!currentEventDate) {
-                countdownDisplay.innerHTML = "⏳ Countdown: Set event date in Admin";
-                return;
-            }
-            const targetTime = new Date(currentEventDate + "T09:00:00").getTime();
+        function getRegistrationWindowStatus() {
             const now = Date.now();
-            const diff = targetTime - now;
+            const startMs = eventConfig.regStart ? new Date(eventConfig.regStart).getTime() : null;
+            const endMs = eventConfig.regEnd ? new Date(eventConfig.regEnd).getTime() : null;
 
-            if (isNaN(targetTime)) {
-                countdownDisplay.innerHTML = "⏳ Countdown: Invalid date";
-                return;
+            if (startMs && !isNaN(startMs) && now < startMs) {
+                return { open: false, reason: "not_open_yet", targetMs: startMs };
             }
-            if (diff <= 0) {
-                countdownDisplay.innerHTML = `🎄 <span class="countdown-nums">Gift Exchange Day Is Here!</span>`;
-                return;
+            if (endMs && !isNaN(endMs) && now > endMs) {
+                return { open: false, reason: "closed", targetMs: endMs };
             }
-
-            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-            const minutes = Math.floor((diff / (1000 * 60)) % 60);
-            const seconds = Math.floor((diff / 1000) % 60);
-
-            countdownDisplay.innerHTML = `⏳ Starts in: <span class="countdown-nums">${days}d ${hours}h ${minutes}m ${seconds}s</span>`;
+            return { open: true, reason: "open", targetMs: endMs && !isNaN(endMs) ? endMs : null };
         }
 
-        function startCountdownLoop() {
-            if (countdownInterval) clearInterval(countdownInterval);
-            updateCountdown();
-            countdownInterval = setInterval(updateCountdown, 1000);
+        function formatRemaining(diffMs) {
+            const totalSec = Math.max(0, Math.floor(diffMs / 1000));
+            const days = Math.floor(totalSec / 86400);
+            const hours = Math.floor((totalSec % 86400) / 3600);
+            const minutes = Math.floor((totalSec % 3600) / 60);
+            const seconds = totalSec % 60;
+            return `${days}d ${hours}h ${minutes}m ${seconds}s`;
         }
 
-        // Listen to Event Settings
-        onSnapshot(eventSettingsDocRef, (docSnap) => {
-            if (docSnap.exists() && docSnap.data().eventDate) {
-                currentEventDate = docSnap.data().eventDate;
-                adminEventDateInput.value = currentEventDate;
-            } else {
-                currentEventDate = "";
-            }
-            eventDateBadge.textContent = formatEventDate(currentEventDate);
-            endEventDate.textContent = currentEventDate
-                ? `${formatEventDate(currentEventDate)} — Have your gift ready & bring it on that day! 🎁`
+        function updateScheduleUI() {
+            eventDateBadge.textContent = formatEventDate(eventConfig.eventDate);
+            endEventDate.textContent = eventConfig.eventDate
+                ? `${formatEventDate(eventConfig.eventDate)} — Have your gift ready & bring it on that day! 🎁`
                 : "📅 Gift Exchange Date will be shared by Admin soon!";
-            startCountdownLoop();
+
+            if (eventConfig.eventStarted) {
+                phaseBadge.textContent = "🎄 Event Started — Find Match";
+                phaseBadge.classList.add("live");
+                adminEventStateLabel.textContent = "🟢 Event Started (Live)";
+                adminEventStateLabel.className = "event-status-text started";
+                startEventBtn.style.display = "none";
+                stopEventBtn.style.display = "inline-block";
+            } else {
+                phaseBadge.textContent = "📝 Registration Phase";
+                phaseBadge.classList.remove("live");
+                adminEventStateLabel.textContent = "⏸ Not Started Yet";
+                adminEventStateLabel.className = "event-status-text not-started";
+                startEventBtn.style.display = "inline-block";
+                stopEventBtn.style.display = "none";
+            }
+
+            const now = Date.now();
+            const regStatus = getRegistrationWindowStatus();
+
+            if (!eventConfig.eventStarted) {
+                if (!regStatus.open && regStatus.reason === "not_open_yet") {
+                    countdownDisplay.innerHTML = `⏳ Registration opens in: <span class="countdown-nums">${formatRemaining(regStatus.targetMs - now)}</span>`;
+                } else if (!regStatus.open && regStatus.reason === "closed") {
+                    countdownDisplay.innerHTML = `🔒 Registration closed. Waiting for Admin to start the event!`;
+                } else if (regStatus.targetMs) {
+                    countdownDisplay.innerHTML = `📝 Registration closes in: <span class="countdown-nums">${formatRemaining(regStatus.targetMs - now)}</span>`;
+                } else {
+                    countdownDisplay.innerHTML = `📝 Registration open now — Sign in with Google to register & add your wish.`;
+                }
+            } else if (eventConfig.eventDate) {
+                const targetTime = new Date(eventConfig.eventDate + "T09:00:00").getTime();
+                if (!isNaN(targetTime) && targetTime > now) {
+                    countdownDisplay.innerHTML = `🎄 Gift Day in: <span class="countdown-nums">${formatRemaining(targetTime - now)}</span>`;
+                } else {
+                    countdownDisplay.innerHTML = `🎄 <span class="countdown-nums">Event is LIVE — Find your Secret Santa match!</span>`;
+                }
+            } else {
+                countdownDisplay.innerHTML = `🎄 <span class="countdown-nums">Event is LIVE — Find your Secret Santa match!</span>`;
+            }
+        }
+
+        function startScheduleLoop() {
+            if (countdownInterval) clearInterval(countdownInterval);
+            updateScheduleUI();
+            countdownInterval = setInterval(updateScheduleUI, 1000);
+        }
+
+        // Firestore Listeners
+        onSnapshot(eventSettingsDocRef, (docSnap) => {
+            if (docSnap.exists()) {
+                const d = docSnap.data();
+                eventConfig = {
+                    eventDate: d.eventDate || "",
+                    eventStarted: Boolean(d.eventStarted),
+                    regStart: d.regStart || "",
+                    regEnd: d.regEnd || ""
+                };
+                if (document.activeElement !== adminEventDateInput) adminEventDateInput.value = eventConfig.eventDate;
+                if (document.activeElement !== regStartInput) regStartInput.value = eventConfig.regStart;
+                if (document.activeElement !== regEndInput) regEndInput.value = eventConfig.regEnd;
+            }
+            startScheduleLoop();
+            refreshUserFlowState();
         });
 
-        // Real-time `users` listener
-        const qUsers = query(usersCol, orderBy("name"));
-        onSnapshot(qUsers, (snapshot) => {
-            usersList = snapshot.docs.map(docSnap => ({
+        const qRegs = query(registrationsCol, orderBy("name"));
+        onSnapshot(qRegs, (snapshot) => {
+            registeredUsers = snapshot.docs.map(docSnap => ({
                 id: docSnap.id,
                 ...docSnap.data()
             }));
-            dbStatus.innerHTML = `🟢 Connected (${usersList.length} users ready)`;
-            if (selectedUser) {
-                const updated = usersList.find(u => u.id === selectedUser.id);
-                if (updated) {
-                    selectedUser = updated;
-                    evaluateSelectedUserState();
-                }
-            }
+            dbStatus.innerHTML = `🟢 Connected (${registeredUsers.length} registered)`;
             updateAdminProgress();
             renderAdminList();
+            refreshUserFlowState();
         }, (error) => {
             console.error("Firestore Error:", error);
             dbStatus.innerHTML = `🔴 Connection Error - Check Firestore Rules`;
             dbStatus.style.color = "#ff6b6b";
         });
 
-        // Real-time `selected` listener
         onSnapshot(selectedCol, (snapshot) => {
             selectedRecords = snapshot.docs.map(docSnap => ({
                 id: docSnap.id,
                 ...docSnap.data()
             }));
-            if (selectedUser) {
-                evaluateSelectedUserState();
-            }
             updateAdminProgress();
             renderAdminList();
+            refreshUserFlowState();
         });
 
-        function isUserAlreadyFound(user) {
-            if (!user) return false;
-            const inSelected = selectedRecords.some(s => s.giverId === user.id);
-            return Boolean(user.alreadyFound || user.hasChecked || inSelected);
-        }
+        // Google Auth Listener
+        onAuthStateChanged(auth, (user) => {
+            currentGoogleUser = user || null;
+            if (currentGoogleUser) {
+                signedOutBox.style.display = "none";
+                signedInBox.style.display = "block";
+                googleUserName.textContent = currentGoogleUser.displayName || "Google User";
+                googleUserEmail.textContent = currentGoogleUser.email || "";
+                googleUserPhoto.src = currentGoogleUser.photoURL || "";
+                googleUserPhoto.style.display = currentGoogleUser.photoURL ? "block" : "none";
+                if (!regDisplayName.value.trim()) {
+                    regDisplayName.value = currentGoogleUser.displayName || "";
+                }
+            } else {
+                signedOutBox.style.display = "block";
+                signedInBox.style.display = "none";
+                registrationFormBox.style.display = "none";
+                nextBtn.style.display = "none";
+                showStep("step-1");
+            }
+            refreshUserFlowState();
+        });
 
-        function updateAdminProgress() {
-            const total = usersList.length;
-            const done = usersList.filter(u => isUserAlreadyFound(u)).length;
-            const pct = total > 0 ? Math.round((done / total) * 100) : 0;
-            adminProgressLabel.textContent = `Selected: ${done} / ${total}`;
-            adminProgressPct.textContent = `${pct}%`;
-            adminProgressFill.style.width = `${pct}%`;
+        googleLoginBtn.addEventListener("click", async () => {
+            playClickSfx();
+            googleLoginBtn.disabled = true;
+            try {
+                await signInWithPopup(auth, googleProvider);
+            } catch (err) {
+                if (err.code !== "auth/popup-closed-by-user") {
+                    setAlert("error-msg", "❌ Google sign-in failed: " + err.message);
+                }
+            }
+            googleLoginBtn.disabled = false;
+        });
+
+        googleLogoutBtn.addEventListener("click", async () => {
+            playClickSfx();
+            try {
+                await signOut(auth);
+            } catch (err) {
+                alert("Sign out error: " + err.message);
+            }
+        });
+
+        function findCurrentUserRegistration() {
+            if (!currentGoogleUser) return null;
+            return registeredUsers.find(u =>
+                u.id === currentGoogleUser.uid ||
+                (currentGoogleUser.email && u.email && u.email.toLowerCase() === currentGoogleUser.email.toLowerCase())
+            ) || null;
         }
 
         function setAlert(type, message) {
@@ -1545,146 +1803,126 @@
             userStatusAlert.style.display = "block";
         }
 
-        function evaluateSelectedUserState() {
-            if (!selectedUser) {
-                passwordGroup.style.display = "none";
-                userPasswordInput.value = "";
-                nextBtn.disabled = true;
-                setAlert(null, "");
+        function refreshUserFlowState() {
+            if (!currentGoogleUser) {
+                registrationFormBox.style.display = "none";
+                nextBtn.style.display = "none";
+                const regStatus = getRegistrationWindowStatus();
+                if (!eventConfig.eventStarted && !regStatus.open) {
+                    setAlert("warn-msg", regStatus.reason === "not_open_yet"
+                        ? "⏳ Registration is not open yet. Please check back during the registration time period."
+                        : "🔒 Registration period has ended. Waiting for Admin to start the event.");
+                } else {
+                    setAlert(null, "");
+                }
                 return;
             }
 
-            if (isUserAlreadyFound(selectedUser)) {
-                passwordGroup.style.display = "none";
-                userPasswordInput.value = "";
-                nextBtn.disabled = true;
-                setAlert("found-lock", "🔒 Already Found: Your Secret Santa match has already been revealed. Multiple attempts are not allowed.");
-                return;
-            }
+            const existingReg = findCurrentUserRegistration();
+            const regStatus = getRegistrationWindowStatus();
 
-            passwordGroup.style.display = "block";
-            const enteredPass = userPasswordInput.value;
-            const expectedPass = String(selectedUser.password || "");
+            // Case A: User is already registered
+            if (existingReg) {
+                registrationFormBox.style.display = "none";
 
-            if (!enteredPass) {
-                nextBtn.disabled = true;
-                setAlert(null, "");
-                return;
-            }
+                if (!eventConfig.eventStarted) {
+                    nextBtn.style.display = "none";
+                    setAlert("success-msg", `✅ You are registered as "${existingReg.name}"! Event is not started yet — Admin will review the list and start the event soon. Come back and sign in with Google once the event starts!`);
+                    return;
+                }
 
-            if (enteredPass === expectedPass) {
+                // Event is started!
+                nextBtn.style.display = "block";
                 nextBtn.disabled = false;
-                setAlert(null, "");
-            } else {
-                nextBtn.disabled = true;
-                setAlert("error-msg", "❌ Incorrect password for this user.");
-            }
-        }
-
-        async function clearSelectedCollection() {
-            const snap = await getDocs(selectedCol);
-            if (snap.empty) return;
-            const batch = writeBatch(db);
-            snap.docs.forEach(d => batch.delete(d.ref));
-            await batch.commit();
-        }
-
-        // Autocomplete Search from `users`
-        nameInput.addEventListener('input', function() {
-            const val = this.value.trim().toLowerCase();
-            autocompleteList.innerHTML = '';
-            selectedUser = null;
-            userPasswordInput.value = '';
-            evaluateSelectedUserState();
-
-            if (!val) {
-                autocompleteList.style.display = 'none';
+                setAlert("info-msg", `🎄 Event is started! Registered as "${existingReg.name}". Tap below to find your Secret Santa match.`);
                 return;
             }
 
-            const matches = usersList.filter(u => u.name.toLowerCase().includes(val));
+            // Case B: User is NOT registered yet
+            nextBtn.style.display = "none";
 
-            if (matches.length > 0) {
-                autocompleteList.style.display = 'block';
-                matches.forEach(person => {
-                    const already = isUserAlreadyFound(person);
-                    const div = document.createElement('div');
-                    div.className = 'autocomplete-item';
-                    div.innerHTML = `
-                        <span>🎄 ${person.name}</span>
-                        ${already ? '<span class="mini-lock-tag">Already Found</span>' : ''}
-                    `;
-                    div.addEventListener('click', () => {
-                        playClickSfx();
-                        nameInput.value = person.name;
-                        selectedUser = person;
-                        userPasswordInput.value = '';
-                        autocompleteList.style.display = 'none';
-                        evaluateSelectedUserState();
-                        if (!already) {
-                            userPasswordInput.focus();
-                        }
-                    });
-                    autocompleteList.appendChild(div);
+            if (eventConfig.eventStarted) {
+                registrationFormBox.style.display = "none";
+                setAlert("error-msg", "⚠️ Event has already started and your account is not on the approved registration list.");
+                return;
+            }
+
+            if (!regStatus.open) {
+                registrationFormBox.style.display = "none";
+                setAlert("warn-msg", regStatus.reason === "not_open_yet"
+                    ? "⏳ Registration window has not opened yet. Please sign in during the given time period."
+                    : "🔒 Registration time period is closed. Please contact the Admin if you missed it.");
+                return;
+            }
+
+            registrationFormBox.style.display = "block";
+            setAlert("info-msg", "✨ First-time login: Enter your name and what you wish from Santa, then register.");
+        }
+
+        saveRegistrationBtn.addEventListener("click", async () => {
+            if (!currentGoogleUser) return;
+            const regStatus = getRegistrationWindowStatus();
+            if (eventConfig.eventStarted || !regStatus.open) {
+                refreshUserFlowState();
+                return;
+            }
+
+            const nameVal = regDisplayName.value.trim();
+            const wishVal = regSantaWish.value.trim();
+
+            if (!nameVal) {
+                alert("Please enter your name!");
+                return;
+            }
+
+            playClickSfx();
+            saveRegistrationBtn.disabled = true;
+            try {
+                await setDoc(doc(db, "registrations", currentGoogleUser.uid), {
+                    uid: currentGoogleUser.uid,
+                    name: nameVal,
+                    email: currentGoogleUser.email || "",
+                    wish: wishVal,
+                    photoURL: currentGoogleUser.photoURL || "",
+                    registeredAt: new Date().toISOString()
                 });
-            } else {
-                autocompleteList.style.display = 'none';
+                setAlert("success-msg", `🎉 Congratulations ${nameVal}! You are successfully registered for Secret Santa.`);
+            } catch (err) {
+                alert("Registration failed: " + err.message);
             }
+            saveRegistrationBtn.disabled = false;
         });
 
-        userPasswordInput.addEventListener('input', evaluateSelectedUserState);
-
-        document.addEventListener('click', (e) => {
-            if (e.target !== nameInput && !autocompleteList.contains(e.target)) {
-                autocompleteList.style.display = 'none';
-            }
-        });
-
-        nextBtn.addEventListener('click', () => {
-            if (!selectedUser || isUserAlreadyFound(selectedUser)) return;
-            const enteredPass = userPasswordInput.value;
-            const expectedPass = String(selectedUser.password || "");
-            if (enteredPass !== expectedPass) {
-                setAlert("error-msg", "❌ Incorrect password!");
+        nextBtn.addEventListener("click", () => {
+            const reg = findCurrentUserRegistration();
+            if (!reg || !eventConfig.eventStarted) {
+                refreshUserFlowState();
                 return;
             }
             playClickSfx();
-            selectedUserDisplay.textContent = selectedUser.name;
-            showStep('step-2');
+            selectedUserDisplay.textContent = reg.name;
+            showStep("step-2");
         });
 
-        backBtn.addEventListener('click', () => {
+        backBtn.addEventListener("click", () => {
             playClickSfx();
-            showStep('step-1');
+            showStep("step-1");
+            refreshUserFlowState();
         });
 
-        function resetToStart() {
-            nameInput.value = '';
-            userPasswordInput.value = '';
-            selectedUser = null;
-            evaluateSelectedUserState();
-            showStep('step-1');
-        }
-
-        continueEndBtn.addEventListener('click', () => {
-            playClickSfx();
-            showStep('step-end');
-        });
-        finishBtn.addEventListener('click', () => {
-            playClickSfx();
-            resetToStart();
-        });
+        continueEndBtn.addEventListener("click", () => { playClickSfx(); showStep("step-end"); });
+        finishBtn.addEventListener("click", () => { playClickSfx(); showStep("step-1"); refreshUserFlowState(); });
 
         // Scratch Card Setup & Logic
         function initScratchOverlay() {
             isScratchedRevealed = false;
-            scratchCanvas.classList.remove('revealed');
+            scratchCanvas.classList.remove("revealed");
             scratchHelperText.textContent = "✨ Scratch the golden card below to reveal your match!";
             instantRevealBtn.style.display = "inline-block";
 
             const rect = scratchStage.getBoundingClientRect();
             const width = Math.max(260, Math.floor(rect.width || 360));
-            const height = Math.max(145, Math.floor(rect.height || 145));
+            const height = Math.max(150, Math.floor(rect.height || 150));
             const dpr = window.devicePixelRatio || 1;
 
             scratchCanvas.width = width * dpr;
@@ -1716,16 +1954,12 @@
         function triggerScratchComplete() {
             if (isScratchedRevealed) return;
             isScratchedRevealed = true;
-            scratchCanvas.classList.add('revealed');
+            scratchCanvas.classList.add("revealed");
             instantRevealBtn.style.display = "none";
             scratchHelperText.textContent = "🎉 Secret Match Revealed!";
             playRevealChimeSfx();
 
-            confetti({
-                particleCount: 110,
-                spread: 75,
-                origin: { y: 0.6 }
-            });
+            confetti({ particleCount: 110, spread: 75, origin: { y: 0.6 } });
         }
 
         function scratchAtPoint(clientX, clientY) {
@@ -1761,28 +1995,20 @@
             scratchCanvas.setPointerCapture(e.pointerId);
             scratchAtPoint(e.clientX, e.clientY);
         });
-
         scratchCanvas.addEventListener("pointermove", (e) => {
             if (!isScratching) return;
             scratchAtPoint(e.clientX, e.clientY);
         });
-
-        scratchCanvas.addEventListener("pointerup", () => {
-            isScratching = false;
-        });
-
-        scratchCanvas.addEventListener("pointercancel", () => {
-            isScratching = false;
-        });
-
+        scratchCanvas.addEventListener("pointerup", () => { isScratching = false; });
+        scratchCanvas.addEventListener("pointercancel", () => { isScratching = false; });
         instantRevealBtn.addEventListener("click", triggerScratchComplete);
 
-        // Random selection on click -> saves to `selected` collection & locks user
-        async function selectRandomReceiverForUser(giver) {
+        // Select or Retrieve Match for Registered Google User
+        async function selectOrGetMatch(giverReg) {
             const latestSnap = await getDocs(selectedCol);
             const currentSelected = latestSnap.docs.map(d => ({ id: d.id, ...d.data() }));
 
-            const existingForGiver = currentSelected.find(item => item.giverId === giver.id);
+            const existingForGiver = currentSelected.find(item => item.giverId === giverReg.id);
             if (existingForGiver) {
                 return {
                     receiverId: existingForGiver.receiverId,
@@ -1790,59 +2016,56 @@
                 };
             }
 
-            if (usersList.length < 2) {
-                alert("Admin must add at least 2 users first!");
+            if (registeredUsers.length < 2) {
+                alert("At least 2 registered members are required to draw a match!");
                 return null;
             }
 
-            const alreadyTakenReceiverIds = new Set(currentSelected.map(item => item.receiverId));
-            let pool = usersList.filter(u => u.id !== giver.id && !alreadyTakenReceiverIds.has(u.id));
-
+            const takenReceiverIds = new Set(currentSelected.map(item => item.receiverId));
+            let pool = registeredUsers.filter(u => u.id !== giverReg.id && !takenReceiverIds.has(u.id));
             if (pool.length === 0) {
-                pool = usersList.filter(u => u.id !== giver.id);
+                pool = registeredUsers.filter(u => u.id !== giverReg.id);
             }
-
             if (pool.length === 0) return null;
 
-            const randomIdx = Math.floor(Math.random() * pool.length);
-            const chosenReceiver = pool[randomIdx];
+            const chosen = pool[Math.floor(Math.random() * pool.length)];
 
             await addDoc(selectedCol, {
-                giverId: giver.id,
-                giverName: giver.name,
-                receiverId: chosenReceiver.id,
-                receiverName: chosenReceiver.name,
+                giverId: giverReg.id,
+                giverName: giverReg.name,
+                giverEmail: giverReg.email || "",
+                receiverId: chosen.id,
+                receiverName: chosen.name,
                 selectedAt: new Date().toISOString()
             });
 
-            await updateDoc(doc(db, "users", giver.id), {
-                alreadyFound: true,
-                hasChecked: true
-            });
-
             return {
-                receiverId: chosenReceiver.id,
-                receiverName: chosenReceiver.name
+                receiverId: chosen.id,
+                receiverName: chosen.name
             };
         }
 
-        // Find Button Flow
-        findBtn.addEventListener('click', async () => {
-            if (!selectedUser) return;
-            if (isUserAlreadyFound(selectedUser)) {
-                showStep('step-1');
-                evaluateSelectedUserState();
+        findBtn.addEventListener("click", async () => {
+            const giverReg = findCurrentUserRegistration();
+            if (!giverReg) {
+                showStep("step-1");
+                refreshUserFlowState();
+                return;
+            }
+            if (!eventConfig.eventStarted) {
+                showStep("step-1");
+                refreshUserFlowState();
                 return;
             }
 
             playFindSfx();
             findBtn.disabled = true;
-            const matchObj = await selectRandomReceiverForUser(selectedUser);
+            const matchObj = await selectOrGetMatch(giverReg);
             findBtn.disabled = false;
 
             if (!matchObj) return;
 
-            showStep('step-3');
+            showStep("step-3");
 
             const messages = [
                 "Shuffling Santa's bag...",
@@ -1860,271 +2083,231 @@
                 clearInterval(textInterval);
                 matchResult.textContent = matchObj.receiverName;
 
-                const receiverUser = usersList.find(u => u.id === matchObj.receiverId || u.name === matchObj.receiverName);
-                const hintText = receiverUser && receiverUser.hint ? String(receiverUser.hint).trim() : "";
+                const receiverReg = registeredUsers.find(u => u.id === matchObj.receiverId || u.name === matchObj.receiverName);
+                const wishText = receiverReg && receiverReg.wish ? String(receiverReg.wish).trim() : "";
 
-                if (hintText) {
-                    receiverHintBox.textContent = `💡 Gift Hint: ${hintText}`;
+                if (wishText) {
+                    receiverHintBox.textContent = `🎁 Santa Wish / Gift Hint: ${wishText}`;
                     receiverHintBox.style.display = "block";
                 } else {
                     receiverHintBox.textContent = "";
                     receiverHintBox.style.display = "none";
                 }
 
-                showStep('step-4');
+                showStep("step-4");
                 requestAnimationFrame(() => initScratchOverlay());
-            }, 2800);
+            }, 2600);
         });
 
-        // Admin Panel (PIN: 8591, never displayed in UI or prompt)
-        openAdminBtn.addEventListener('click', () => {
+        // Admin Panel
+        openAdminBtn.addEventListener("click", () => {
             playClickSfx();
             const pass = prompt("Enter Admin PIN:");
             if (pass === ADMIN_PIN) {
-                adminEventDateInput.value = currentEventDate;
+                adminEventDateInput.value = eventConfig.eventDate;
+                regStartInput.value = eventConfig.regStart;
+                regEndInput.value = eventConfig.regEnd;
                 updateAdminProgress();
-                showStep('step-admin');
+                showStep("step-admin");
                 renderAdminList();
             } else if (pass !== null) {
                 alert("Incorrect PIN!");
             }
         });
 
-        closeAdminBtn.addEventListener('click', () => {
+        closeAdminBtn.addEventListener("click", () => {
             playClickSfx();
-            showStep('step-1');
+            showStep("step-1");
+            refreshUserFlowState();
         });
 
-        saveDateBtn.addEventListener('click', async () => {
-            const chosenDate = adminEventDateInput.value;
-            if (!chosenDate) {
-                alert("Please select a date first!");
-                return;
-            }
+        saveDateBtn.addEventListener("click", async () => {
             playClickSfx();
             saveDateBtn.disabled = true;
             try {
-                await setDoc(eventSettingsDocRef, { eventDate: chosenDate }, { merge: true });
-                updateCountdown();
+                await setDoc(eventSettingsDocRef, { eventDate: adminEventDateInput.value || "" }, { merge: true });
                 alert("Event date saved!");
-            } catch (e) {
-                alert("Error saving date: " + e.message);
+            } catch (err) {
+                alert("Error saving date: " + err.message);
             }
             saveDateBtn.disabled = false;
         });
 
-        addMemberBtn.addEventListener('click', async () => {
-            const name = newMemberNameInput.value.trim();
-            const hint = newMemberHintInput.value.trim();
-
-            if (!name) {
-                alert("Please enter a member name!");
+        startEventBtn.addEventListener("click", async () => {
+            if (registeredUsers.length < 2) {
+                alert("Need at least 2 registered users before starting the event!");
                 return;
             }
-
-            if (usersList.some(u => u.name.toLowerCase() === name.toLowerCase())) {
-                alert("This name is already in `users`!");
-                return;
-            }
-
             playClickSfx();
-            const autoPassword = generateUserPassword(name);
-
-            addMemberBtn.disabled = true;
+            if (!confirm("Start the Secret Santa event now? Registered members will be able to sign in and find their matches.")) return;
+            startEventBtn.disabled = true;
             try {
-                await addDoc(usersCol, {
-                    name: name,
-                    password: autoPassword,
-                    hint: hint,
-                    alreadyFound: false,
-                    hasChecked: false
-                });
-                newMemberNameInput.value = '';
-                newMemberHintInput.value = '';
-            } catch (e) {
-                alert("Error saving to Firebase: " + e.message);
+                await setDoc(eventSettingsDocRef, { eventStarted: true }, { merge: true });
+                alert("🎄 Secret Santa Event Started!");
+            } catch (err) {
+                alert("Error starting event: " + err.message);
             }
-            addMemberBtn.disabled = false;
+            startEventBtn.disabled = false;
         });
 
-        // Edit Gift Hint in Admin
-        window.editMemberHint = async (userId, currentHintEncoded, userNameEncoded) => {
+        stopEventBtn.addEventListener("click", async () => {
             playClickSfx();
-            const currentHint = decodeURIComponent(currentHintEncoded);
-            const userName = decodeURIComponent(userNameEncoded);
-            const updatedHint = prompt(`Gift hint for ${userName} (leave blank to clear):`, currentHint);
-            if (updatedHint === null) return;
-
+            if (!confirm("Pause the event and return to Registration mode?")) return;
             try {
-                await updateDoc(doc(db, "users", userId), {
-                    hint: updatedHint.trim()
-                });
-            } catch (e) {
-                alert("Error updating hint: " + e.message);
+                await setDoc(eventSettingsDocRef, { eventStarted: false }, { merge: true });
+            } catch (err) {
+                alert("Error updating event state: " + err.message);
+            }
+        });
+
+        saveRegWindowBtn.addEventListener("click", async () => {
+            playClickSfx();
+            try {
+                await setDoc(eventSettingsDocRef, {
+                    regStart: regStartInput.value || "",
+                    regEnd: regEndInput.value || ""
+                }, { merge: true });
+                alert("Registration time window saved!");
+            } catch (err) {
+                alert("Error saving window: " + err.message);
+            }
+        });
+
+        clearRegWindowBtn.addEventListener("click", async () => {
+            playClickSfx();
+            regStartInput.value = "";
+            regEndInput.value = "";
+            try {
+                await setDoc(eventSettingsDocRef, { regStart: "", regEnd: "" }, { merge: true });
+                alert("Registration time window cleared.");
+            } catch (err) {
+                alert("Error clearing window: " + err.message);
+            }
+        });
+
+        async function clearSelectedCollection() {
+            const snap = await getDocs(selectedCol);
+            if (snap.empty) return;
+            const batch = writeBatch(db);
+            snap.docs.forEach(d => batch.delete(d.ref));
+            await batch.commit();
+        }
+
+        window.removeRegisteredUser = async (userId, encodedName) => {
+            playClickSfx();
+            const userName = decodeURIComponent(encodedName);
+            if (!confirm(`Remove "${userName}" from the registered list? Match selections will also be reset so pools stay fair.`)) return;
+            try {
+                await deleteDoc(doc(db, "registrations", userId));
+                await clearSelectedCollection();
+            } catch (err) {
+                alert("Error removing user: " + err.message);
             }
         };
 
-        // Individual Password Copy in Admin
-        window.copyUserPassword = async (encodedPass, userName) => {
-            playClickSfx();
-            const passText = decodeURIComponent(encodedPass);
-            try {
-                await navigator.clipboard.writeText(passText);
-                alert(`Copied password for ${userName}: ${passText}`);
-            } catch (_) {
-                prompt(`Password for ${userName}:`, passText);
-            }
-        };
-
-        // Per-User Unlock / Reset Option
-        window.unlockUser = async (userId) => {
+        window.unlockUserMatch = async (userId) => {
             playClickSfx();
             try {
                 const snap = await getDocs(selectedCol);
                 const batch = writeBatch(db);
-                snap.docs.forEach((docSnap) => {
-                    const data = docSnap.data();
-                    if (data.giverId === userId) {
-                        batch.delete(docSnap.ref);
-                    }
-                });
-                batch.update(doc(db, "users", userId), {
-                    alreadyFound: false,
-                    hasChecked: false
+                snap.docs.forEach(docSnap => {
+                    if (docSnap.data().giverId === userId) batch.delete(docSnap.ref);
                 });
                 await batch.commit();
-            } catch (e) {
-                alert("Error unlocking user: " + e.message);
+            } catch (err) {
+                alert("Error resetting user match: " + err.message);
             }
         };
 
-        // Download Users List (Name + Password)
-        downloadUsersBtn.addEventListener('click', () => {
-            if (usersList.length === 0) {
-                alert("No users in list to download!");
-                return;
-            }
-
+        resetMatchesBtn.addEventListener("click", async () => {
             playClickSfx();
-            const lines = [
-                "MEDIHELP - CENTRAL WAREHOUSE | SECRET SANTA USERS & PASSWORDS",
-                currentEventDate ? `Event Date: ${currentEventDate}` : "Event Date: Not set",
-                "----------------------------------------"
-            ];
-
-            usersList.forEach((u, i) => {
-                const status = isUserAlreadyFound(u) ? "Already Found" : "Pending";
-                const hintPart = u.hint ? ` | Hint: ${u.hint}` : "";
-                lines.push(`${i + 1}. Name: ${u.name} | Password: ${u.password || ""} | Status: ${status}${hintPart}`);
-            });
-
-            const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = "secret-santa-users-passwords.txt";
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-        });
-
-        window.deleteMember = async (id) => {
-            playClickSfx();
+            if (!confirm("Reset all drawn matches? Everyone will draw again when they click Find My Match.")) return;
             try {
-                await deleteDoc(doc(db, "users", id));
-                const resetPromises = usersList
-                    .filter(u => u.id !== id)
-                    .map(u => updateDoc(doc(db, "users", u.id), { alreadyFound: false, hasChecked: false }));
-                await Promise.all(resetPromises);
                 await clearSelectedCollection();
-            } catch (e) {
-                alert("Error deleting: " + e.message);
-            }
-        };
-
-        resetMatchesBtn.addEventListener('click', async () => {
-            playClickSfx();
-            if (confirm("Reset all selections? Everyone will be able to draw again.")) {
-                const resetPromises = usersList.map(u =>
-                    updateDoc(doc(db, "users", u.id), { alreadyFound: false, hasChecked: false })
-                );
-                await Promise.all(resetPromises);
-                await clearSelectedCollection();
-                alert("Selections reset!");
+                alert("All match selections reset!");
+            } catch (err) {
+                alert("Error resetting matches: " + err.message);
             }
         });
 
-        adminSearchInput.addEventListener('input', renderAdminList);
+        function updateAdminProgress() {
+            const total = registeredUsers.length;
+            const matchedCount = selectedRecords.length;
+            const pct = total > 0 ? Math.round((matchedCount / total) * 100) : 0;
+            adminProgressLabel.textContent = `Registered: ${total} | Matched: ${matchedCount}`;
+            adminProgressPct.textContent = `${pct}%`;
+            adminProgressFill.style.width = `${pct}%`;
+        }
+
+        adminSearchInput.addEventListener("input", renderAdminList);
 
         function renderAdminList() {
-            adminMemberList.innerHTML = '';
-            if (usersList.length === 0) {
-                adminMemberList.innerHTML = '<p style="text-align:center; color:#888; font-size:12px; padding:10px;">No users added yet.</p>';
+            adminMemberList.innerHTML = "";
+            if (registeredUsers.length === 0) {
+                adminMemberList.innerHTML = '<p style="text-align:center; color:#888; font-size:12px; padding:12px;">No registered users yet.</p>';
                 return;
             }
 
-            const filterVal = adminSearchInput.value.trim().toLowerCase();
-            const filtered = filterVal
-                ? usersList.filter(u => u.name.toLowerCase().includes(filterVal))
-                : usersList;
+            const q = adminSearchInput.value.trim().toLowerCase();
+            const filtered = q
+                ? registeredUsers.filter(u =>
+                    (u.name || "").toLowerCase().includes(q) ||
+                    (u.email || "").toLowerCase().includes(q)
+                )
+                : registeredUsers;
 
             if (filtered.length === 0) {
-                adminMemberList.innerHTML = '<p style="text-align:center; color:#888; font-size:12px; padding:10px;">No matching members.</p>';
+                adminMemberList.innerHTML = '<p style="text-align:center; color:#888; font-size:12px; padding:12px;">No matching users.</p>';
                 return;
             }
 
             filtered.forEach(u => {
-                const found = isUserAlreadyFound(u);
-                const encodedPass = encodeURIComponent(String(u.password || ""));
-                const encodedName = encodeURIComponent(String(u.name || ""));
-                const encodedHint = encodeURIComponent(String(u.hint || ""));
-                const item = document.createElement('div');
-                item.className = 'admin-list-item';
-                item.innerHTML = `
+                const hasMatched = selectedRecords.some(s => s.giverId === u.id);
+                const encodedName = encodeURIComponent(u.name || "Member");
+                const div = document.createElement("div");
+                div.className = "admin-list-item";
+                div.innerHTML = `
                     <div class="admin-user-meta">
-                        <div>
-                            <span>${u.name}</span>
-                            <span style="font-size:11px; color:#aaa; margin-left:4px;">(••••)</span>
-                            <span class="badge ${found ? '' : 'pending'}">${found ? 'Already Found' : 'Pending'}</span>
+                        <div class="admin-user-name-row">
+                            <span>${u.name || "Unnamed"}</span>
+                            <span class="badge ${hasMatched ? "" : "pending"}">${hasMatched ? "Matched" : "Registered"}</span>
                         </div>
-                        ${u.hint ? `<span class="admin-user-sub">💡 ${u.hint}</span>` : ''}
+                        <span class="admin-user-sub">✉️ ${u.email || "No email"}</span>
+                        ${u.wish ? `<span class="admin-user-wish">🎁 Wish: ${u.wish}</span>` : ""}
                     </div>
                     <div class="admin-row-actions">
-                        <button class="hint-edit-btn" onclick="editMemberHint('${u.id}', '${encodedHint}', '${encodedName}')" title="Add or edit gift hint">✏️ Hint</button>
-                        <button class="copy-pass-btn" onclick="copyUserPassword('${encodedPass}', decodeURIComponent('${encodedName}'))" title="Copy password">Copy Pass</button>
-                        ${found ? `<button class="unlock-btn" onclick="unlockUser('${u.id}')" title="Unlock / Reset this user">🔓</button>` : ''}
-                        <button class="delete-btn" onclick="deleteMember('${u.id}')" title="Delete user">✕</button>
+                        ${hasMatched ? `<button class="unlock-btn" onclick="unlockUserMatch('${u.id}')" title="Re-draw match for this user">🔄</button>` : ""}
+                        <button class="delete-btn" onclick="removeRegisteredUser('${u.id}', '${encodedName}')" title="Remove user">✕</button>
                     </div>
                 `;
-                adminMemberList.appendChild(item);
+                adminMemberList.appendChild(div);
             });
         }
 
         function createStars() {
-            const container = document.getElementById('stars-container');
+            const container = document.getElementById("stars-container");
             for (let i = 0; i < 45; i++) {
-                const star = document.createElement('div');
-                star.className = 'star';
+                const star = document.createElement("div");
+                star.className = "star";
                 const size = Math.random() * 3 + 1.5;
-                star.style.width = size + 'px';
-                star.style.height = size + 'px';
-                star.style.left = Math.random() * 100 + '%';
-                star.style.top = Math.random() * 100 + '%';
-                star.style.setProperty('--duration', (Math.random() * 3 + 1.5) + 's');
+                star.style.width = size + "px";
+                star.style.height = size + "px";
+                star.style.left = Math.random() * 100 + "%";
+                star.style.top = Math.random() * 100 + "%";
+                star.style.setProperty("--duration", (Math.random() * 3 + 1.5) + "s");
                 container.appendChild(star);
             }
         }
 
         function createSnowflakes() {
-            const snowChars = ['❄', '❅', '❆'];
+            const snowChars = ["❄", "❅", "❆"];
             for (let i = 0; i < 25; i++) {
-                const flake = document.createElement('div');
-                flake.className = 'snowflake';
+                const flake = document.createElement("div");
+                flake.className = "snowflake";
                 flake.textContent = snowChars[Math.floor(Math.random() * snowChars.length)];
-                flake.style.left = Math.random() * 100 + 'vw';
-                flake.style.animationDuration = (Math.random() * 6 + 6) + 's';
-                flake.style.fontSize = (Math.random() * 10 + 10) + 'px';
+                flake.style.left = Math.random() * 100 + "vw";
+                flake.style.animationDuration = (Math.random() * 6 + 6) + "s";
+                flake.style.fontSize = (Math.random() * 10 + 10) + "px";
                 document.body.appendChild(flake);
             }
         }
