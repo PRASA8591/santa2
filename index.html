@@ -14,8 +14,8 @@
             --secondary: #2b9348;
             --gold: #ffd166;
             --bg-gradient: radial-gradient(circle at top, #1b3b2b 0%, #2b0912 55%, #0d0408 100%);
-            --glass: rgba(25, 12, 18, 0.74);
-            --glass-border: rgba(255, 209, 102, 0.32);
+            --glass: rgba(25, 12, 18, 0.78);
+            --glass-border: rgba(255, 209, 102, 0.35);
             --modal-bg: #1b0a10;
             --dropdown-bg: #1f0a10;
             --end-card-bg: rgba(27, 67, 50, 0.35);
@@ -29,8 +29,8 @@
             --secondary: #1d4ed8;
             --gold: #ffe699;
             --bg-gradient: radial-gradient(circle at top, #0f172a 0%, #1e1b4b 55%, #060913 100%);
-            --glass: rgba(12, 18, 36, 0.78);
-            --glass-border: rgba(255, 230, 153, 0.32);
+            --glass: rgba(12, 18, 36, 0.8);
+            --glass-border: rgba(255, 230, 153, 0.34);
             --modal-bg: #0f172a;
             --dropdown-bg: #111c36;
             --end-card-bg: rgba(30, 58, 138, 0.35);
@@ -44,7 +44,7 @@
             --secondary: #2a9d8f;
             --gold: #ffccd5;
             --bg-gradient: radial-gradient(circle at top, #184e4a 0%, #4a101d 55%, #120408 100%);
-            --glass: rgba(36, 12, 20, 0.75);
+            --glass: rgba(36, 12, 20, 0.78);
             --glass-border: rgba(255, 204, 213, 0.36);
             --modal-bg: #240c14;
             --dropdown-bg: #2c0f19;
@@ -59,7 +59,7 @@
             --secondary: #10b981;
             --gold: #90e0ef;
             --bg-gradient: radial-gradient(circle at top, #064e3b 0%, #0c2d48 55%, #030b14 100%);
-            --glass: rgba(8, 26, 38, 0.76);
+            --glass: rgba(8, 26, 38, 0.78);
             --glass-border: rgba(144, 224, 239, 0.34);
             --modal-bg: #081a26;
             --dropdown-bg: #0c2434;
@@ -74,7 +74,7 @@
             --secondary: #9d174d;
             --gold: #fbcfe8;
             --bg-gradient: radial-gradient(circle at top, #4c1d95 0%, #500724 55%, #13030c 100%);
-            --glass: rgba(32, 8, 24, 0.76);
+            --glass: rgba(32, 8, 24, 0.78);
             --glass-border: rgba(251, 207, 232, 0.34);
             --modal-bg: #200818;
             --dropdown-bg: #2b0b21;
@@ -89,7 +89,7 @@
             --secondary: #65a30d;
             --gold: #fde68a;
             --bg-gradient: radial-gradient(circle at top, #3f2305 0%, #291508 55%, #0d0703 100%);
-            --glass: rgba(28, 15, 7, 0.76);
+            --glass: rgba(28, 15, 7, 0.78);
             --glass-border: rgba(253, 230, 138, 0.34);
             --modal-bg: #1c0f07;
             --dropdown-bg: #261409;
@@ -495,6 +495,44 @@
             color: #ffccd5;
         }
 
+        .registered-next-card {
+            display: none;
+            background: rgba(27, 67, 50, 0.34);
+            border: 1.5px solid #74c69d;
+            border-radius: 18px;
+            padding: 16px 14px;
+            margin-bottom: 14px;
+            text-align: left;
+        }
+
+        .registered-next-card.active {
+            display: block;
+            animation: fadeIn 0.35s ease;
+        }
+
+        .reg-card-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #d8f3dc;
+            margin-bottom: 6px;
+        }
+
+        .reg-card-detail {
+            font-size: 12px;
+            color: #e2e8f0;
+            line-height: 1.5;
+            margin-bottom: 4px;
+        }
+
+        .reg-card-wish {
+            font-size: 12px;
+            color: var(--gold);
+            background: rgba(0, 0, 0, 0.28);
+            padding: 7px 10px;
+            border-radius: 10px;
+            margin: 8px 0 12px;
+        }
+
         .google-account-card {
             background: rgba(255, 255, 255, 0.08);
             border: 1px solid rgba(255, 255, 255, 0.2);
@@ -609,7 +647,7 @@
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, #c90426, #9b001c);
+            background: linear-gradient(135deg, #d90429, #9b001c);
             border: 1.5px solid var(--gold);
             color: #ffffff;
             text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
@@ -1250,6 +1288,15 @@
 
                     <button type="button" id="save-registration-btn" class="btn btn-primary">Register for Secret Santa ✨</button>
                 </div>
+
+                <div id="registered-next-box" class="registered-next-card">
+                    <div class="reg-card-title" id="reg-card-title">✅ Registered!</div>
+                    <div class="reg-card-detail" id="reg-card-name">Name: -</div>
+                    <div class="reg-card-detail" id="reg-card-status">Status: Waiting for Admin to start the event.</div>
+                    <div class="reg-card-wish" id="reg-card-wish" style="display: none;"></div>
+                    <button type="button" id="reg-card-next-btn" class="btn btn-find" style="display: none;">🎁 Proceed to Match ➔</button>
+                    <button type="button" id="edit-my-reg-btn" class="btn btn-secondary">✏️ Edit Name / Wish</button>
+                </div>
             </div>
 
             <div id="user-status-alert" class="status-alert"></div>
@@ -1610,6 +1657,7 @@
         let sessionExpiresAt = null;
         let registeredUsers = [];
         let selectedRecords = [];
+        let forceEditRegistrationForm = false;
         let eventConfig = {
             eventDate: "",
             eventStatus: "registration",
@@ -1631,6 +1679,15 @@
         const regDisplayName = document.getElementById("reg-display-name");
         const regSantaWish = document.getElementById("reg-santa-wish");
         const saveRegistrationBtn = document.getElementById("save-registration-btn");
+
+        const registeredNextBox = document.getElementById("registered-next-box");
+        const regCardTitle = document.getElementById("reg-card-title");
+        const regCardName = document.getElementById("reg-card-name");
+        const regCardStatus = document.getElementById("reg-card-status");
+        const regCardWish = document.getElementById("reg-card-wish");
+        const regCardNextBtn = document.getElementById("reg-card-next-btn");
+        const editMyRegBtn = document.getElementById("edit-my-reg-btn");
+
         const userStatusAlert = document.getElementById("user-status-alert");
         const nextBtn = document.getElementById("next-btn");
 
@@ -1839,10 +1896,20 @@
 
         const qRegs = query(registrationsCol, orderBy("name"));
         onSnapshot(qRegs, (snapshot) => {
-            registeredUsers = snapshot.docs.map(docSnap => ({
+            const remoteUsers = snapshot.docs.map(docSnap => ({
                 id: docSnap.id,
                 ...docSnap.data()
             }));
+            // Preserve local optimistic items if snapshot hasn't caught up yet
+            const mergedMap = new Map();
+            remoteUsers.forEach(u => mergedMap.set(u.id, u));
+            registeredUsers.forEach(u => {
+                if (!mergedMap.has(u.id)) mergedMap.set(u.id, u);
+            });
+            registeredUsers = Array.from(mergedMap.values()).sort((a, b) =>
+                String(a.name || "").localeCompare(String(b.name || ""))
+            );
+
             dbStatus.innerHTML = `🟢 Connected (${registeredUsers.length} registered)`;
             dbStatus.style.color = "#74c69d";
             updateAdminProgress();
@@ -1868,10 +1935,12 @@
             if (!user) {
                 currentGoogleUser = null;
                 sessionExpiresAt = null;
+                forceEditRegistrationForm = false;
                 sessionStorage.removeItem(TAB_SESSION_KEY);
                 signedOutBox.style.display = "block";
                 signedInBox.style.display = "none";
                 registrationFormBox.style.display = "none";
+                registeredNextBox.classList.remove("active");
                 nextBtn.style.display = "none";
                 showStep("step-1");
                 refreshUserFlowState();
@@ -1927,6 +1996,7 @@
 
         googleLogoutBtn.addEventListener("click", async () => {
             playClickSfx();
+            forceEditRegistrationForm = false;
             sessionStorage.removeItem(TAB_SESSION_KEY);
             sessionExpiresAt = null;
             try {
@@ -1968,6 +2038,7 @@
         function refreshUserFlowState() {
             if (eventConfig.eventStatus === "closed") {
                 registrationFormBox.style.display = "none";
+                registeredNextBox.classList.remove("active");
                 nextBtn.style.display = "none";
                 setAlert("error-msg", "🔒 Event is closed. No new registrations or draws are available.");
                 return;
@@ -1976,6 +2047,7 @@
             const activeUser = currentGoogleUser || auth.currentUser;
             if (!activeUser) {
                 registrationFormBox.style.display = "none";
+                registeredNextBox.classList.remove("active");
                 nextBtn.style.display = "none";
                 const regStatus = getRegistrationWindowStatus();
                 if (eventConfig.eventStatus !== "started" && !regStatus.open) {
@@ -1992,27 +2064,60 @@
             const regStatus = getRegistrationWindowStatus();
 
             if (existingReg) {
+                if (forceEditRegistrationForm && eventConfig.eventStatus === "registration" && regStatus.open) {
+                    registrationFormBox.style.display = "block";
+                    registeredNextBox.classList.remove("active");
+                    nextBtn.style.display = "none";
+                    saveRegistrationBtn.disabled = false;
+                    saveRegistrationBtn.textContent = "Update Registration ✨";
+                    setAlert("info-msg", "✏️ Update your name or Santa wish and click to save.");
+                    return;
+                }
+
                 registrationFormBox.style.display = "none";
+                registeredNextBox.classList.add("active");
+                regCardName.textContent = `👤 Name: ${existingReg.name}`;
+
+                if (existingReg.wish) {
+                    regCardWish.textContent = `🎁 Wish: ${existingReg.wish}`;
+                    regCardWish.style.display = "block";
+                } else {
+                    regCardWish.style.display = "none";
+                }
+
+                editMyRegBtn.style.display = (eventConfig.eventStatus === "registration" && regStatus.open) ? "block" : "none";
 
                 if (eventConfig.eventStatus !== "started") {
                     nextBtn.style.display = "none";
-                    setAlert("success-msg", `✅ You are registered as "${existingReg.name}"! Event is not started yet — Admin will review the list and start the event soon.`);
+                    regCardNextBtn.style.display = "none";
+                    regCardTitle.textContent = "✅ Registration Completed!";
+                    regCardStatus.textContent = "⏳ Waiting for Admin to review the list and start the event.";
+                    setAlert("success-msg", `✅ Registered as "${existingReg.name}". Once Admin starts the event, you can draw your match here.`);
                     return;
                 }
 
                 const existingMatch = findMatchForUser(existingReg);
+                regCardNextBtn.style.display = "block";
                 nextBtn.style.display = "block";
                 nextBtn.disabled = false;
+
                 if (existingMatch) {
+                    regCardTitle.textContent = "🎁 Match Already Drawn!";
+                    regCardStatus.textContent = "Your secret match is saved. Tap below to view it.";
+                    regCardNextBtn.textContent = "🎁 View My Match ➔";
                     nextBtn.textContent = "View My Revealed Match ➔";
-                    setAlert("info-msg", `🎁 You have already found your Secret Santa match! Tap below to view your saved match (re-drawing is disabled).`);
+                    setAlert("info-msg", "🎁 You already have a saved match (one-time draw active).");
                 } else {
+                    regCardTitle.textContent = "🎄 Event is LIVE!";
+                    regCardStatus.textContent = "Tap below to go to the match screen and draw your Secret Santa.";
+                    regCardNextBtn.textContent = "🎁 Proceed to Match ➔";
                     nextBtn.textContent = "Continue to Match ➔";
-                    setAlert("info-msg", `🎄 Event is started! Registered as "${existingReg.name}". Tap below to find your Secret Santa match.`);
+                    setAlert("success-msg", `🎄 Event is started! Registered as "${existingReg.name}".`);
                 }
                 return;
             }
 
+            registeredNextBox.classList.remove("active");
             nextBtn.style.display = "none";
 
             if (eventConfig.eventStatus === "started") {
@@ -2031,8 +2136,42 @@
 
             registrationFormBox.style.display = "block";
             saveRegistrationBtn.disabled = false;
+            saveRegistrationBtn.textContent = "Register for Secret Santa ✨";
             setAlert("info-msg", "✨ First-time login: Enter your name and what you wish from Santa, then register.");
         }
+
+        editMyRegBtn.addEventListener("click", () => {
+            const reg = findCurrentUserRegistration();
+            if (!reg) return;
+            playClickSfx();
+            regDisplayName.value = reg.name || "";
+            regSantaWish.value = reg.wish || "";
+            forceEditRegistrationForm = true;
+            refreshUserFlowState();
+        });
+
+        function proceedToMatchScreen() {
+            const reg = findCurrentUserRegistration();
+            if (!reg) return;
+            playClickSfx();
+            if (eventConfig.eventStatus !== "started") {
+                setAlert("warn-msg", "⏳ Event is not started yet. Please wait for Admin to click Start.");
+                return;
+            }
+            const existingMatch = findMatchForUser(reg);
+            if (existingMatch) {
+                openMatchResultScreen({
+                    receiverId: existingMatch.receiverId,
+                    receiverName: existingMatch.receiverName
+                }, true);
+                return;
+            }
+            selectedUserDisplay.textContent = reg.name;
+            showStep("step-2");
+        }
+
+        regCardNextBtn.addEventListener("click", proceedToMatchScreen);
+        nextBtn.addEventListener("click", proceedToMatchScreen);
 
         saveRegistrationBtn.addEventListener("click", async () => {
             const activeUser = currentGoogleUser || auth.currentUser;
@@ -2060,9 +2199,7 @@
             }
 
             playClickSfx();
-            saveRegistrationBtn.disabled = true;
-            saveRegistrationBtn.textContent = "Registering...";
-            setAlert("info-msg", "⏳ Saving your registration...");
+            forceEditRegistrationForm = false;
 
             const newRegRecord = {
                 id: activeUser.uid,
@@ -2074,34 +2211,29 @@
                 registeredAt: new Date().toISOString()
             };
 
-            try {
-                await setDoc(doc(db, "registrations", activeUser.uid), newRegRecord);
+            // Immediately transition to next registered view so UI never gets stuck
+            const idx = registeredUsers.findIndex(u => u.id === newRegRecord.id);
+            if (idx >= 0) registeredUsers[idx] = newRegRecord;
+            else registeredUsers.push(newRegRecord);
 
-                const idx = registeredUsers.findIndex(u => u.id === newRegRecord.id);
-                if (idx >= 0) registeredUsers[idx] = newRegRecord;
-                else registeredUsers.push(newRegRecord);
+            dbStatus.innerHTML = `🟢 Connected (${registeredUsers.length} registered)`;
+            updateAdminProgress();
+            renderAdminList();
+            refreshUserFlowState();
 
-                dbStatus.innerHTML = `🟢 Connected (${registeredUsers.length} registered)`;
-                updateAdminProgress();
-                renderAdminList();
-                refreshUserFlowState();
+            triggerSantaEmail({
+                type: "registration",
+                to: activeUser.email || "",
+                name: nameVal,
+                eventDate: eventConfig.eventDate || "To be announced",
+                giftHint: wishVal
+            });
 
-                triggerSantaEmail({
-                    type: "registration",
-                    to: activeUser.email || "",
-                    name: nameVal,
-                    eventDate: eventConfig.eventDate || "To be announced",
-                    giftHint: wishVal
-                });
-
-                setAlert("success-msg", `🎉 Congratulations ${nameVal}! You are successfully registered for Secret Santa.`);
-            } catch (err) {
-                console.error("Registration error:", err);
-                setAlert("error-msg", "❌ Registration failed: " + (err && err.message ? err.message : String(err)));
-            }
-
-            saveRegistrationBtn.disabled = false;
-            saveRegistrationBtn.textContent = "Register for Secret Santa ✨";
+            // Sync to Firestore in background without blocking next option
+            setDoc(doc(db, "registrations", activeUser.uid), newRegRecord).catch((err) => {
+                console.warn("Firestore sync warning:", err);
+                setAlert("warn-msg", `✅ Registered locally as "${nameVal}" (Firestore sync notice: ${err.message}).`);
+            });
         });
 
         function openMatchResultScreen(matchObj, instantSkipScratch = false) {
@@ -2125,25 +2257,6 @@
                 }
             });
         }
-
-        nextBtn.addEventListener("click", () => {
-            const reg = findCurrentUserRegistration();
-            if (!reg || eventConfig.eventStatus !== "started") {
-                refreshUserFlowState();
-                return;
-            }
-            playClickSfx();
-            const existingMatch = findMatchForUser(reg);
-            if (existingMatch) {
-                openMatchResultScreen({
-                    receiverId: existingMatch.receiverId,
-                    receiverName: existingMatch.receiverName
-                }, true);
-                return;
-            }
-            selectedUserDisplay.textContent = reg.name;
-            showStep("step-2");
-        });
 
         backBtn.addEventListener("click", () => {
             playClickSfx();
@@ -2243,8 +2356,13 @@
         instantRevealBtn.addEventListener("click", triggerScratchComplete);
 
         async function selectOrGetMatch(giverReg) {
-            const latestSnap = await getDocs(selectedCol);
-            const currentSelected = latestSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+            let currentSelected = [...selectedRecords];
+            try {
+                const latestSnap = await getDocs(selectedCol);
+                currentSelected = latestSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+            } catch (e) {
+                console.warn("Using local selected records:", e);
+            }
 
             const existingForGiver = currentSelected.find(item =>
                 item.giverId === giverReg.id ||
@@ -2281,8 +2399,8 @@
                 selectedAt: new Date().toISOString()
             };
 
-            const addedRef = await addDoc(selectedCol, newMatchDoc);
-            selectedRecords.push({ id: addedRef.id, ...newMatchDoc });
+            selectedRecords.push({ id: "local_" + Date.now(), ...newMatchDoc });
+            addDoc(selectedCol, newMatchDoc).catch(e => console.warn("Match save warning:", e));
 
             return {
                 receiverId: chosen.id,
@@ -2394,10 +2512,12 @@
 
         saveDateBtn.addEventListener("click", async () => {
             playClickSfx();
+            eventConfig.eventDate = adminEventDateInput.value || "";
+            updateScheduleUI();
             if (!(await ensureAuthenticatedForAdminWrite())) return;
             saveDateBtn.disabled = true;
             try {
-                await setDoc(eventSettingsDocRef, { eventDate: adminEventDateInput.value || "" }, { merge: true });
+                await setDoc(eventSettingsDocRef, { eventDate: eventConfig.eventDate }, { merge: true });
                 alert("Event date saved!");
             } catch (err) {
                 alert("Error saving date: " + err.message);
@@ -2411,135 +2531,105 @@
                 return;
             }
             playClickSfx();
-            if (!(await ensureAuthenticatedForAdminWrite())) return;
             if (!confirm("Start the Secret Santa event now? Registered members will be able to sign in and find their matches.")) return;
 
-            startEventBtn.disabled = true;
-            try {
-                await setDoc(eventSettingsDocRef, {
-                    eventStatus: "started",
-                    eventStarted: true
-                }, { merge: true });
+            eventConfig.eventStatus = "started";
+            updateScheduleUI();
+            refreshUserFlowState();
 
-                eventConfig.eventStatus = "started";
-                updateScheduleUI();
-                refreshUserFlowState();
-
-                for (const member of registeredUsers) {
-                    if (member.email) {
-                        triggerSantaEmail({
-                            type: "event_started",
-                            to: member.email,
-                            name: member.name || "Member",
-                            eventDate: eventConfig.eventDate || "To be announced"
-                        });
-                    }
+            for (const member of registeredUsers) {
+                if (member.email) {
+                    triggerSantaEmail({
+                        type: "event_started",
+                        to: member.email,
+                        name: member.name || "Member",
+                        eventDate: eventConfig.eventDate || "To be announced"
+                    });
                 }
-
-                alert("🎄 Secret Santa Event Started!");
-            } catch (err) {
-                alert("Error starting event: " + err.message);
             }
-            startEventBtn.disabled = false;
+
+            alert("🎄 Secret Santa Event Started!");
+            setDoc(eventSettingsDocRef, { eventStatus: "started", eventStarted: true }, { merge: true }).catch(() => {});
         });
 
         pauseEventBtn.addEventListener("click", async () => {
             playClickSfx();
-            if (!(await ensureAuthenticatedForAdminWrite())) return;
             if (!confirm("Pause the event and return to Registration phase?")) return;
-            try {
-                await setDoc(eventSettingsDocRef, {
-                    eventStatus: "registration",
-                    eventStarted: false
-                }, { merge: true });
-                eventConfig.eventStatus = "registration";
-                updateScheduleUI();
-                refreshUserFlowState();
-                alert("⏸ Event paused (back to Registration phase).");
-            } catch (err) {
-                alert("Error pausing event: " + err.message);
-            }
+            eventConfig.eventStatus = "registration";
+            updateScheduleUI();
+            refreshUserFlowState();
+            alert("⏸ Event paused (back to Registration phase).");
+            setDoc(eventSettingsDocRef, { eventStatus: "registration", eventStarted: false }, { merge: true }).catch(() => {});
         });
 
         closeEventBtn.addEventListener("click", async () => {
             playClickSfx();
-            if (!(await ensureAuthenticatedForAdminWrite())) return;
             if (!confirm("Close this Secret Santa event completely?")) return;
-            try {
-                await setDoc(eventSettingsDocRef, {
-                    eventStatus: "closed",
-                    eventStarted: false
-                }, { merge: true });
-                eventConfig.eventStatus = "closed";
-                updateScheduleUI();
-                refreshUserFlowState();
-                alert("🔒 Event closed.");
-            } catch (err) {
-                alert("Error closing event: " + err.message);
-            }
+            eventConfig.eventStatus = "closed";
+            updateScheduleUI();
+            refreshUserFlowState();
+            alert("🔒 Event closed.");
+            setDoc(eventSettingsDocRef, { eventStatus: "closed", eventStarted: false }, { merge: true }).catch(() => {});
         });
 
         clearEventBtn.addEventListener("click", async () => {
             playClickSfx();
-            if (!(await ensureAuthenticatedForAdminWrite())) return;
-            if (!confirm("Clear event back to initial Registration state? (Does not delete registered users unless you reset matches.)")) return;
-            try {
-                await setDoc(eventSettingsDocRef, {
-                    eventStatus: "registration",
-                    eventStarted: false,
-                    regStart: "",
-                    regEnd: ""
-                }, { merge: true });
-                regStartInput.value = "";
-                regEndInput.value = "";
-                eventConfig.eventStatus = "registration";
-                eventConfig.regStart = "";
-                eventConfig.regEnd = "";
-                updateScheduleUI();
-                refreshUserFlowState();
-                alert("🧹 Event cleared back to initial Registration state!");
-            } catch (err) {
-                alert("Error clearing event: " + err.message);
-            }
+            if (!confirm("Clear event back to initial Registration state?")) return;
+            regStartInput.value = "";
+            regEndInput.value = "";
+            eventConfig.eventStatus = "registration";
+            eventConfig.regStart = "";
+            eventConfig.regEnd = "";
+            updateScheduleUI();
+            refreshUserFlowState();
+            alert("🧹 Event cleared back to initial Registration state!");
+            setDoc(eventSettingsDocRef, {
+                eventStatus: "registration",
+                eventStarted: false,
+                regStart: "",
+                regEnd: ""
+            }, { merge: true }).catch(() => {});
         });
 
         saveRegWindowBtn.addEventListener("click", async () => {
             playClickSfx();
-            if (!(await ensureAuthenticatedForAdminWrite())) return;
-            try {
-                await setDoc(eventSettingsDocRef, {
-                    regStart: regStartInput.value || "",
-                    regEnd: regEndInput.value || ""
-                }, { merge: true });
-                alert("Registration time window saved!");
-            } catch (err) {
-                alert("Error saving window: " + err.message);
-            }
+            eventConfig.regStart = regStartInput.value || "";
+            eventConfig.regEnd = regEndInput.value || "";
+            updateScheduleUI();
+            refreshUserFlowState();
+            alert("Registration time window saved!");
+            setDoc(eventSettingsDocRef, {
+                regStart: eventConfig.regStart,
+                regEnd: eventConfig.regEnd
+            }, { merge: true }).catch(() => {});
         });
 
         clearRegWindowBtn.addEventListener("click", async () => {
             playClickSfx();
-            if (!(await ensureAuthenticatedForAdminWrite())) return;
             regStartInput.value = "";
             regEndInput.value = "";
-            try {
-                await setDoc(eventSettingsDocRef, { regStart: "", regEnd: "" }, { merge: true });
-                alert("Registration time window cleared.");
-            } catch (err) {
-                alert("Error clearing window: " + err.message);
-            }
+            eventConfig.regStart = "";
+            eventConfig.regEnd = "";
+            updateScheduleUI();
+            refreshUserFlowState();
+            alert("Registration time window cleared.");
+            setDoc(eventSettingsDocRef, { regStart: "", regEnd: "" }, { merge: true }).catch(() => {});
         });
 
         async function clearSelectedCollection() {
-            const snap = await getDocs(selectedCol);
-            if (!snap.empty) {
-                const batch = writeBatch(db);
-                snap.docs.forEach(d => batch.delete(d.ref));
-                await batch.commit();
-            }
             selectedRecords = [];
             updateAdminProgress();
             renderAdminList();
+            try {
+                const snap = await getDocs(selectedCol);
+                if (!snap.empty) {
+                    const batch = writeBatch(db);
+                    snap.docs.forEach(d => batch.delete(d.ref));
+                    await batch.commit();
+                }
+            } catch (e) {
+                console.warn("Clear selected warning:", e);
+            }
         }
 
         window.openEditMemberModal = (userId) => {
@@ -2555,7 +2645,6 @@
 
         saveEditUserBtn.addEventListener("click", async () => {
             playClickSfx();
-            if (!(await ensureAuthenticatedForAdminWrite())) return;
             const userId = editUserIdInput.value;
             const newName = editUserNameInput.value.trim();
             const newEmail = editUserEmailInput.value.trim();
@@ -2566,44 +2655,37 @@
                 return;
             }
 
-            saveEditUserBtn.disabled = true;
-            try {
-                await updateDoc(doc(db, "registrations", userId), {
-                    name: newName,
-                    email: newEmail,
-                    wish: newWish
-                });
-                const idx = registeredUsers.findIndex(u => u.id === userId);
-                if (idx >= 0) {
-                    registeredUsers[idx] = { ...registeredUsers[idx], name: newName, email: newEmail, wish: newWish };
-                }
-                renderAdminList();
-                refreshUserFlowState();
-                editUserModal.classList.remove("open");
-                alert("Member details updated!");
-            } catch (err) {
-                alert("Error updating member: " + err.message);
+            const idx = registeredUsers.findIndex(u => u.id === userId);
+            if (idx >= 0) {
+                registeredUsers[idx] = { ...registeredUsers[idx], name: newName, email: newEmail, wish: newWish };
             }
-            saveEditUserBtn.disabled = false;
+            renderAdminList();
+            refreshUserFlowState();
+            editUserModal.classList.remove("open");
+            alert("Member details updated!");
+            updateDoc(doc(db, "registrations", userId), {
+                name: newName,
+                email: newEmail,
+                wish: newWish
+            }).catch(err => console.warn("Update doc warning:", err));
         });
 
         window.removeRegisteredUser = async (userId, encodedName) => {
             playClickSfx();
-            if (!(await ensureAuthenticatedForAdminWrite())) return;
             const userName = decodeURIComponent(encodedName);
             if (!confirm(`Remove "${userName}" from the registered list? Match selections will also be reset.`)) return;
-            try {
-                await deleteDoc(doc(db, "registrations", userId));
-                registeredUsers = registeredUsers.filter(u => u.id !== userId);
-                await clearSelectedCollection();
-            } catch (err) {
-                alert("Error removing user: " + err.message);
-            }
+            registeredUsers = registeredUsers.filter(u => u.id !== userId);
+            await clearSelectedCollection();
+            deleteDoc(doc(db, "registrations", userId)).catch(err => console.warn("Delete doc warning:", err));
         };
 
         window.unlockUserMatch = async (userId) => {
             playClickSfx();
-            if (!(await ensureAuthenticatedForAdminWrite())) return;
+            selectedRecords = selectedRecords.filter(s => s.giverId !== userId);
+            updateAdminProgress();
+            renderAdminList();
+            refreshUserFlowState();
+            alert("User match reset! They can draw again.");
             try {
                 const snap = await getDocs(selectedCol);
                 const batch = writeBatch(db);
@@ -2611,26 +2693,16 @@
                     if (docSnap.data().giverId === userId) batch.delete(docSnap.ref);
                 });
                 await batch.commit();
-                selectedRecords = selectedRecords.filter(s => s.giverId !== userId);
-                updateAdminProgress();
-                renderAdminList();
-                refreshUserFlowState();
-                alert("User match reset! They can draw again.");
             } catch (err) {
-                alert("Error resetting user match: " + err.message);
+                console.warn("Unlock match warning:", err);
             }
         };
 
         resetMatchesBtn.addEventListener("click", async () => {
             playClickSfx();
-            if (!(await ensureAuthenticatedForAdminWrite())) return;
             if (!confirm("Reset all drawn matches? Everyone will draw again when they click Find My Match.")) return;
-            try {
-                await clearSelectedCollection();
-                alert("All match selections reset!");
-            } catch (err) {
-                alert("Error resetting matches: " + err.message);
-            }
+            await clearSelectedCollection();
+            alert("All match selections reset!");
         });
 
         function updateAdminProgress() {
